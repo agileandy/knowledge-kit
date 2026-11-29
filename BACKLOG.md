@@ -73,7 +73,7 @@ Knowledge Kit is a personal knowledge tool with RAG. It is a local web app in Py
 Size: S | Parallel safe: yes | Level: L1 | Needs: -
 Outcome: The app splits a document into passages that are small enough to search and to send to the AI.
 Acceptance:
-- `split_passages(text, size=200, overlap=40)` in `kit/core/passages.py` returns a list of strings.
+- `split_passages(text, size=80, overlap=20)` in `kit/core/passages.py` returns a list of strings.
 - Each passage has a maximum of `size` words.
 - Each passage after the first starts with the last `overlap` words of the passage before it.
 - Empty text, or text with only spaces, gives an empty list.

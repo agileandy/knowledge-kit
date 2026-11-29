@@ -1,3 +1,5 @@
+import contextlib
+import io
 import tempfile
 import types
 import unittest
@@ -26,7 +28,8 @@ class AppTest(unittest.TestCase):
         self.tmp.cleanup()
 
     def get(self, app, path, **query):
-        return app.dispatch(Request(method="GET", path=path, query=query, config=self.config))
+        with contextlib.redirect_stderr(io.StringIO()):  # Keep the error tracebacks out of the test output.
+            return app.dispatch(Request(method="GET", path=path, query=query, config=self.config))
 
     def test_home_shows_zero_documents_for_an_empty_library(self):
         response = self.get(App(features=[]), "/")
