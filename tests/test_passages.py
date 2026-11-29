@@ -2,7 +2,7 @@
 
 import unittest
 
-from kit.core.passages import split_passages
+from kit.core.passages import split_passages, split_with_citations
 
 
 def words(count, start=0):
@@ -32,6 +32,23 @@ class SplitPassagesTest(unittest.TestCase):
     def test_overlap_must_be_less_than_size(self):
         with self.assertRaises(ValueError):
             split_passages("one two", size=5, overlap=5)
+
+
+class CitationTest(unittest.TestCase):
+    """Card C04 citations."""
+
+    TEXT = "Intro words here\n# Setup\nline three\nline four\n## Tests\nline six words\n"
+
+    def test_passages_keep_their_start_line_and_section(self):
+        passages = split_with_citations(self.TEXT, size=4, overlap=0)
+        self.assertEqual(
+            [(p["line"], p["section"]) for p in passages],
+            [(1, ""), (2, "Setup"), (4, "Setup"), (6, "Tests")],
+        )
+
+    def test_passage_text_is_the_same_as_split_passages(self):
+        passages = split_with_citations(self.TEXT, size=4, overlap=1)
+        self.assertEqual([p["text"] for p in passages], split_passages(self.TEXT, size=4, overlap=1))
 
 
 if __name__ == "__main__":

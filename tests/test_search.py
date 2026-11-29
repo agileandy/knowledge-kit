@@ -59,6 +59,17 @@ class SearchTest(unittest.TestCase):
         self.add("a.md", "A", "Some words.")
         self.assertIn("No results", self.page(q="nothing"))
 
+    def test_page_shows_the_citation(self):
+        """Card C04 citations."""
+        self.add("a.md", "Guide", "\n# Harness\nThe harness runs agents.")
+        self.assertIn("Guide &gt; Harness, line 2", self.page(q="harness"))
+
+    def test_result_has_the_citation_fields(self):
+        """Card C04 citations."""
+        self.add("a.md", "Guide", "# Harness\nThe harness runs agents.")
+        result = self.find("harness")[0]
+        self.assertEqual((result["section"], result["line"]), ("Harness", 1))
+
     def test_page_shows_escaped_results(self):
         self.add("a.md", "Tags <b>", "The <script> harness.")
         body = self.page(q="harness")

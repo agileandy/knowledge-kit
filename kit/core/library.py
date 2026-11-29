@@ -1,20 +1,19 @@
 """Card C02 ingest: the library of documents. See BACKLOG.md.
 
 The library is in data/library.json: {"documents": [document, ...]}.
-A document is {"id", "title", "path", "passages": [{"id", "text"}, ...]}.
+A document is {"id", "title", "path", "passages": [{"id", "text", "section", "line"}, ...]}.
+Card C04 citations adds "section" and "line" to each passage.
 """
 
 from __future__ import annotations
 
 import hashlib
-import re
 from pathlib import Path
 
 from kit.core import store
-from kit.core.passages import split_passages
+from kit.core.passages import HEADING, split_with_citations
 
 DOCUMENT_TYPES = {".md", ".txt"}
-HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$")
 
 
 def _load(data_dir) -> dict:
@@ -37,8 +36,23 @@ def title_of(text: str, fallback: str) -> str:
 def make_document(path: str, title: str, text: str) -> dict:
     """Make a document. The id comes from the path, so the same path gives the same id."""
     doc_id = hashlib.sha1(path.encode("utf-8")).hexdigest()[:12]
-    passages = [{"id": f"{doc_id}-{number}", "text": text} for number, text in enumerate(split_passages(text))]
+    passages = [{"id": f"{doc_id}-{number}", **part} for number, part in enumerate(split_with_citations(text))]
     return {"id": doc_id, "title": title, "path": path, "passages": passages}
+
+
+def citation(title: str, section: str, line: int) -> str:
+    """The citation text for a passage: "Title > Section, line N"."""
+    return f"{title} > {section}, line {line}" if section else f"{title}, line {line}"
+
+
+def upgrade(data_dir, library_dir) -> bool:
+    """If a passage has no citation fields, remove the old documents and ingest again. Return True if it did."""
+    documents = list_all(data_dir)
+    if all("line" in passage for document in documents for passage in document["passages"]):
+        return False
+    store.save(data_dir, "library", {"documents": []})
+    ingest_folder(data_dir, library_dir)
+    return True
 
 
 def add(data_dir, document: dict) -> None:

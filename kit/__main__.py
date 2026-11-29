@@ -9,6 +9,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from kit.app import App, Request
 from kit.config import load_config
+from kit.core import library
 
 MAX_FORM_BYTES = 5_000_000
 
@@ -53,6 +54,8 @@ def main(argv: list[str]) -> int:
 
     config = load_config(args.config)
     port = args.port or config.port
+    if library.upgrade(config.data_dir, config.library_dir):
+        print("The library had no citations. The app ingested it again.")
     try:
         server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(App(), config))
     except OSError as error:

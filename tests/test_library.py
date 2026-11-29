@@ -70,6 +70,28 @@ class LibraryTest(unittest.TestCase):
         library.add(self.config.data_dir, document)
         self.assertEqual(library.get(self.config.data_dir, document["id"])["title"], "A web page")
 
+    def test_passages_have_citation_fields(self):
+        """Card C04 citations."""
+        self.write("a.md", "# Alpha\nWords about agents.")
+        self.ingest()
+        passage = library.list_all(self.config.data_dir)[0]["passages"][0]
+        self.assertEqual((passage["section"], passage["line"]), ("Alpha", 1))
+
+    def test_old_library_without_citations_is_ingested_again(self):
+        """Card C04 citations."""
+        self.write("a.md", "# Alpha\nWords.")
+        old = {"id": "old", "title": "Alpha", "path": "a.md", "passages": [{"id": "old-0", "text": "Words."}]}
+        library.add(self.config.data_dir, old)
+        self.assertTrue(library.upgrade(self.config.data_dir, self.config.library_dir))
+        passages = [p for d in library.list_all(self.config.data_dir) for p in d["passages"]]
+        self.assertTrue(all("line" in p for p in passages))
+        self.assertFalse(library.upgrade(self.config.data_dir, self.config.library_dir))
+
+    def test_citation_text(self):
+        """Card C04 citations."""
+        self.assertEqual(library.citation("Alpha", "Setup", 4), "Alpha > Setup, line 4")
+        self.assertEqual(library.citation("Alpha", "", 1), "Alpha, line 1")
+
     def test_ingest_page_ingests_the_library(self):
         self.write("a.md", "# Alpha\nWords.")
         app = App()

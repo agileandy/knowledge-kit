@@ -15,7 +15,7 @@ B = 0.75
 def search(data_dir, query: str, limit: int = 10) -> list[dict]:
     """Return a maximum of `limit` passages for the query, highest score first.
 
-    Each result is {"passage_id", "document_id", "title", "text", "score"}.
+    Each result is {"passage_id", "document_id", "title", "text", "section", "line", "score"}.
     """
     terms = set(keywords(query))
     if not terms:
@@ -47,6 +47,8 @@ def search(data_dir, query: str, limit: int = 10) -> list[dict]:
                     "document_id": document["id"],
                     "title": document["title"],
                     "text": passage["text"],
+                    "section": passage.get("section", ""),
+                    "line": passage.get("line", 1),
                     "score": score,
                 }
             )
