@@ -1,0 +1,77 @@
+# Knowledge Kit
+
+Knowledge Kit is a personal knowledge tool with RAG (retrieval-augmented generation). You put your notes into a library. The tool finds the passages that answer your question. Then your own AI agent writes an answer that cites those passages.
+
+This is the capstone project for the workshop "A 2-Hour Speedrun of Yegge's 8 Levels of Agentic Coding". You build it one card at a time, at each level. After the workshop, you keep it and use it on your own notes.
+
+- It is a local web app. It runs on your computer and opens in your browser.
+- It uses Python 3.10 or later, standard library only. You do not install packages.
+- It works with any AI provider, or a local model, that can run in headless mode.
+
+## Start the app
+
+1. Clone this repository.
+2. In the repository folder, run:
+
+   ```bash
+   python -m kit
+   ```
+
+3. Open http://localhost:8000 in your browser.
+
+If port 8000 is in use, run `python -m kit --port 8001`.
+
+## Run the tests
+
+```bash
+python -m unittest
+```
+
+In the starting state, the tests for card C01 fail. This is correct. Card C01 is your first task, at level 1.
+
+## Configure your AI agent
+
+The app sends each question to your agent in headless mode. Headless mode means that a script starts the agent with a prompt, and the agent replies with no interactive input.
+
+Edit `agent_command` in `config.json`:
+
+- Write the command as a list of words.
+- Write `{prompt}` where the prompt goes. If there is no `{prompt}`, the app sends the prompt on standard input.
+- `{python}` is the Python that runs the app.
+
+The default command is the fake agent, `kit/testing/fake_agent.py`. It gives a fixed reply. The tests always use the fake agent.
+
+## The backlog
+
+[BACKLOG.md](BACKLOG.md) has 40 cards. Each card has a size, a "Parallel safe" flag, a level and the cards that it needs. Read the conventions at the top of the backlog before you start a card. The Help page in the app tells you how to add a feature.
+
+## Project layout
+
+| Folder | Contents |
+|---|---|
+| `kit/core/` | The core logic: passages, library, search, answers |
+| `kit/features/` | One module for each feature page. The app finds them automatically. |
+| `kit/testing/` | The fake agent for tests |
+| `library/` | Your documents. `library/workshop/` has 20 sample documents about the workshop. |
+| `data/` | The app data. Git does not track this folder. |
+| `tests/` | One test file for each card |
+
+## Checkpoints
+
+The `checkpoints` branch has a tag for the state after each level: `after-L1` to `after-L6`. If you fall behind, start the next level from a checkpoint.
+
+Caution: Commit your work before you change to a checkpoint.
+
+```bash
+git switch -c from-L3 after-L3
+```
+
+The checkpoints show one possible answer for each card. Your answer can be different.
+
+## Privacy
+
+Your documents stay on your computer. When you ask a question, the app sends the question and the best passages to your AI provider. If your notes are private, use a local model, or do not put those notes into the library.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

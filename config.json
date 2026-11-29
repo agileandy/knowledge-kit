@@ -1,0 +1,7 @@
+{
+  "agent_command": ["{python}", "-m", "kit.testing.fake_agent"],
+  "agent_timeout": 120,
+  "data_dir": "data",
+  "library_dir": "library",
+  "port": 8000
+}
