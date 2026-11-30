@@ -35,7 +35,7 @@ For each card, the harness does these steps:
 1. The harness must not start if the working tree has changes that are not committed.
 2. The harness must not integrate a card that fails its tests.
 3. A failed card must not change your branch.
-4. A card is complete if its test file exists on your branch.
+4. A card is complete if its test file exists on your branch. The test file is the file in the "Tests" line of the card. `harness/cards.py` reads it for you.
 5. The agent works only in the workspace for its card. The prompt tells the agent not to run git commands. The harness does all the git work.
 6. Each agent run has a time limit. A run that does not finish in the time limit fails.
 7. Only the harness integrates. Integration happens one card at a time, also when the agents work in parallel.
