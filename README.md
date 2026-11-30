@@ -58,7 +58,7 @@ The default command is the fake agent, `kit/testing/fake_agent.py`. It gives a f
 
 ## Checkpoints
 
-The `checkpoints` branch has a tag for the state after each level: `after-L1` to `after-L6`. If you fall behind, start the next level from a checkpoint.
+The `checkpoints` branch has a tag for the state after each level: `after-L1` to `after-L6`, and `after-L8`. Level 7 is a demo, so it has no checkpoint. If you fall behind, start the next level from a checkpoint.
 
 Caution: Commit your work before you change to a checkpoint.
 
@@ -67,6 +67,24 @@ git switch -c from-L3 after-L3
 ```
 
 The checkpoints show one possible answer for each card. Your answer can be different.
+
+## Level 8: the harness
+
+At level 8, your agent completes the harness in `harness/`. The harness gives backlog cards to headless agents, keeps only the results that pass the tests, and reports. Read [HARNESS_SPEC.md](HARNESS_SPEC.md) first.
+
+Check the harness one tier at a time (Bronze, Silver, Gold):
+
+```bash
+python -m unittest discover -s harness/checks -p "check_*.py" -t . -k Bronze
+```
+
+Then put your coding agent's headless command in `harness_command` in `config.json`, and run it:
+
+```bash
+python -m harness --cards C19,C20,C22 --parallel 3
+```
+
+The checkpoint `after-L8` has one possible answer.
 
 ## Privacy
 

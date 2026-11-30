@@ -4,3 +4,4 @@ __pycache__/
 data/
 backups/
 .DS_Store
+.harness/
