@@ -1,6 +1,8 @@
 {
   "agent_command": ["{python}", "-m", "kit.testing.fake_agent"],
   "agent_timeout": 120,
+  "harness_command": ["{python}", "-m", "harness.fake_coder"],
+  "harness_timeout": 900,
   "data_dir": "data",
   "library_dir": "library",
   "port": 8000
