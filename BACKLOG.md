@@ -16,7 +16,7 @@ Knowledge Kit is a personal knowledge tool with RAG. It is a local web app in Py
 1. The core logic is in `kit/core/`. Each feature is one module in `kit/features/<slug>.py`. The app finds each feature module automatically and adds it to the menu.
 2. A feature page is at `/<slug>`.
 3. A feature keeps its data in its own file, `data/<slug>.json`. The library is in `data/library.json`. Only the core changes the library file.
-4. Each card has its tests in `tests/test_<slug>.py`. All tests pass before a card is complete.
+4. Each card names one test file in its "Tests" line. All tests pass before a card is complete. The harness finds the complete cards from these files, so give the test file the name that the card gives.
 5. Tests do not use the network. Tests use saved files in `tests/fixtures/`.
 6. Tests do not use a real AI agent. Tests use the fake agent, which gives a fixed reply.
 7. Pages escape all text from documents and from the AI before they show it.
@@ -112,7 +112,7 @@ Acceptance:
 - The section heading is the nearest markdown heading above the passage. If there is no heading, the section is empty.
 - Each search result shows "Title > Section, line N".
 - If `data/library.json` has no citation fields, the app ingests the library again when it starts.
-- Tests: the tests for C01, C02 and C03 pass, with new tests for the citation fields.
+- Tests: tests/test_search.py passes, with new tests for the citation fields. The tests for C01 and C02 also pass.
 - Caution: This card changes the code of C01, C02 and C03.
 
 ## C05 ask
@@ -338,7 +338,7 @@ Outcome: A user sees quickly why each search result matches the query.
 Acceptance:
 - In the search results, each query word is marked.
 - The app escapes the passage text before it marks the words.
-- Tests: tests/test_search.py passes, with a new test that has HTML in a passage.
+- Tests: tests/test_highlight.py passes. It has a test with HTML in a passage. The C03 tests also pass.
 - Caution: This card changes the C03 page.
 
 ## C28 citation-links
@@ -348,7 +348,7 @@ Acceptance:
 - Each citation in the search results links to its C11 passage page.
 - Each [n] in an answer links to the passage page of passage n.
 - A number that is not a passage stays as text.
-- Tests: tests/test_search.py and tests/test_ask.py pass, with new tests for the links.
+- Tests: tests/test_citation_links.py passes. The C03 and C05 tests also pass.
 
 ## C29 no-answer
 Size: M | Parallel safe: no | Level: After | Needs: C05
@@ -356,7 +356,7 @@ Outcome: The app tells the user when the library does not answer the question, a
 Acceptance:
 - If the best passage score is less than `min_score` in `config.json`, the page shows "Your library does not have a good answer". It shows the 3 nearest passages and does not run the agent.
 - The prompt tells the AI to reply "NOT IN LIBRARY" if the passages do not answer the question. The page shows this reply as a clear message.
-- Tests: tests/test_ask.py passes, with new tests for both cases.
+- Tests: tests/test_no_answer.py passes, with a test for each case. The C05 tests also pass.
 
 ## C30 follow-up
 Size: L | Parallel safe: no | Level: After | Needs: C05
@@ -365,7 +365,7 @@ Acceptance:
 - The search and the prompt for a follow-up question include the last 3 questions and answers of the conversation.
 - "New conversation" removes the conversation context.
 - Conversations are in `data/conversations.json`. A browser cookie holds the conversation id.
-- Tests: tests/test_ask.py passes, with a test for a conversation of 3 questions.
+- Tests: tests/test_follow_up.py passes, with a test for a conversation of 3 questions. The C05 tests also pass.
 
 ## C31 search-filters
 Size: M | Parallel safe: no | Level: After | Needs: C03, C09
@@ -373,7 +373,7 @@ Outcome: A user searches only one part of the library.
 Acceptance:
 - The search page has a tag filter and a folder filter.
 - If both filters have a value, a result must match both.
-- Tests: tests/test_search.py passes, with new tests for each filter.
+- Tests: tests/test_search_filters.py passes, with a test for each filter. The C03 tests also pass.
 
 ## C32 changed-files
 Size: M | Parallel safe: no | Level: After | Needs: C04
@@ -382,7 +382,7 @@ Acceptance:
 - The app keeps a SHA-256 hash of each file. It ingests only new files and files with a new hash.
 - The app removes the documents whose files are missing.
 - After ingest, the page shows "N new, N changed, N removed, N unchanged".
-- Tests: tests/test_library.py passes, with a test for each of the 4 cases.
+- Tests: tests/test_changed_files.py passes, with a test for each of the 4 cases. The C02 tests also pass.
 
 ## Graph (after the workshop)
 
@@ -433,7 +433,7 @@ Acceptance:
 - The search page has a "Use the graph" option.
 - With the option on, the search adds the concepts that link to the query concepts (depth 1) to the query, with half weight.
 - Each result that the graph added shows the concept that added it.
-- Tests: tests/test_search.py passes, with new tests for the option.
+- Tests: tests/test_graph_search.py passes. The C03 tests also pass.
 
 ## C38 graph-ask
 Size: L | Parallel safe: no | Level: After | Needs: C05, C37
@@ -442,7 +442,7 @@ Acceptance:
 - Ask uses the C37 search.
 - The prompt includes the links between the concepts that the search found, each with its evidence passage number.
 - An answer can cite a link. The page shows the link and its evidence passage.
-- Tests: tests/test_ask.py passes, with a test that checks the links in the prompt.
+- Tests: tests/test_graph_ask.py passes, with a test that checks the links in the prompt. The C05 tests also pass.
 
 ## Optional (after the workshop)
 
@@ -463,4 +463,4 @@ Acceptance:
 - The search page has a "Hybrid" option.
 - The score is `w x keyword score + (1 - w) x embedding score`. Both scores are scaled from 0 to 1. `w` is in `config.json`, and the default is 0.5.
 - If a passage has no vector, the search uses the keyword score only and shows a notice.
-- Tests: tests/test_search.py passes, with new tests for the option.
+- Tests: tests/test_hybrid.py passes. The C03 tests also pass.

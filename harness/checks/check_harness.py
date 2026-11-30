@@ -218,6 +218,16 @@ class CardsCheck(unittest.TestCase):
         self.assertEqual(cards["C08"].test_file, "tests/test_library_page.py")
         self.assertFalse(cards["C04"].parallel_safe)
 
+    def test_each_card_names_its_own_test_file(self):
+        """The harness finds complete cards from their test files. C04 extends the C03 tests on purpose."""
+        cards = read_cards(PROJECT_ROOT / "BACKLOG.md")
+        self.assertEqual([card.id for card in cards if not card.test_file], [])
+        owners = {}
+        for card in cards:
+            owners.setdefault(card.test_file, []).append(card.id)
+        shared = {path: ids for path, ids in owners.items() if len(ids) > 1}
+        self.assertEqual(shared, {"tests/test_search.py": ["C03", "C04"]})
+
 
 if __name__ == "__main__":
     unittest.main()
