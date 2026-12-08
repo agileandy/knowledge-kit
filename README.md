@@ -41,6 +41,10 @@ Edit `agent_command` in `config.json`:
 
 The default command is the fake agent, `kit/testing/fake_agent.py`. It gives a fixed reply. The tests always use the fake agent.
 
+## The levels
+
+[LEVELS.md](LEVELS.md) is the workshop handout. For each of the 8 levels, it gives the signal that you are ready for the next level, the card that you build, and exercises to try after the workshop.
+
 ## The backlog
 
 [BACKLOG.md](BACKLOG.md) has 40 cards. Each card has a size, a "Parallel safe" flag, a level and the cards that it needs. Read the conventions at the top of the backlog before you start a card. The Help page in the app tells you how to add a feature.
