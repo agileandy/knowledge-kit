@@ -21,6 +21,8 @@ Knowledge Kit is a personal knowledge tool with RAG. It is a local web app in Py
 6. Tests do not use a real AI agent. Tests use the fake agent, which gives a fixed reply.
 7. Pages escape all text from documents and from the AI before they show it.
 8. An error shows a message on the page. An error does not stop the app.
+9. A parallel-safe card does not change another feature's module or a core module that exists. If a card needs a change there, the card is not parallel safe.
+10. When a user removes a document, each feature keeps its own data for that document. A feature does not show data for a document that is not in the library. If the user adds the same file again, the data comes back.
 
 ## Summary
 
@@ -168,7 +170,7 @@ Acceptance:
 - The "Tags" page lets a user add a tag to a document and remove a tag from it.
 - The app changes each tag to lower case, and changes spaces to hyphens.
 - The page lists each tag with its document count. A click on a tag lists its documents.
-- Tags are in `data/tags.json`. A removed document loses its tags.
+- Tags are in `data/tags.json`. The page does not show the tags of a removed document (convention 10).
 - Tests: tests/test_tags.py passes.
 
 ## C10 stats
@@ -176,6 +178,7 @@ Size: S | Parallel safe: yes | Level: L7 | Needs: C02
 Outcome: A user sees how large the library is and what it is about.
 Acceptance:
 - The "Stats" page shows the number of documents, passages and words, and the average words in a passage.
+- Count the words in the document text, not in the passages, because neighbouring passages share words. A word is a run of letters or digits.
 - It shows the 10 largest documents, by word count.
 - It shows the 20 most frequent words. Common words are not in this list.
 - An empty library shows "The library is empty".
@@ -187,6 +190,7 @@ Outcome: A user opens one passage and reads it in its context.
 Acceptance:
 - `/passage?id=<id>` shows the passage, its citation, and the passage before it and after it in the same document.
 - The page has a link to the full document.
+- The page is not in the menu, because it needs a passage id. In this card, other pages do not link to it.
 - An unknown id shows "Passage not found", with HTTP status 404.
 - Tests: tests/test_passage.py passes.
 
@@ -214,6 +218,7 @@ Outcome: A user sees one passage from their library each day, to find ideas agai
 Acceptance:
 - The "Today" page shows one passage and its document title.
 - The app selects the passage from the date. The passage is the same for all of one day, and different on the next day.
+- Use the date as the seed of a random choice, so that two days in a row do not show neighbouring passages.
 - An empty library shows "The library is empty".
 - Tests: tests/test_today.py passes. The tests set the date.
 
@@ -221,7 +226,7 @@ Acceptance:
 Size: S | Parallel safe: yes | Level: L7 | Needs: C02
 Outcome: A user sees the main words in the library and searches for one with a click.
 Acceptance:
-- The "Terms" page shows the 50 most frequent words. Common words are not in this list.
+- The "Terms" page shows the 50 most frequent words. Common words and words of digits only, for example years, are not in this list.
 - The font size shows the frequency, in 5 sizes.
 - Each word links to `/search?q=<word>`.
 - Tests: tests/test_terms.py passes.
@@ -248,7 +253,7 @@ Acceptance:
 Size: S | Parallel safe: yes | Level: L7 | Needs: C03
 Outcome: A user keeps the queries that they use frequently.
 Acceptance:
-- The "Saved searches" page saves a query with a name.
+- The "Saved searches" page saves a query with a name. If the name exists, the new query replaces the old query, and the page tells the user.
 - Each saved search links to `/search?q=<query>`. A user can delete a saved search.
 - Saved searches are in `data/saved-searches.json`.
 - Tests: tests/test_saved_searches.py passes.
