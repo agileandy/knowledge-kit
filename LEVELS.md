@@ -1,6 +1,6 @@
 # The 8 levels: a guide
 
-This guide is the handout for the workshop. For each level, it gives:
+This guide is the handout for the workshop. It starts with [the tools](#the-tools) that you need. For each level, it gives:
 
 - **Move up when:** the signal that you are ready for the next level.
 - **Watch for:** the problems that people find at that level.
@@ -23,6 +23,32 @@ The examples name tools, always for more than one tool. Find the equivalent in y
 | [L6](#l6-up-to-5-agents) | Up to 5 agents | Terminal | Out | Agents in parallel. |
 | [L7](#l7-10-agents-by-hand) | 10+ agents by hand | Orchestrator | Out | You dispatch the agents. |
 | [L8](#l8-your-own-orchestrator) | Your own orchestrator | Orchestrator | Out | A harness dispatches the agents. |
+
+## The tools
+
+Install these tools before the workshop. Each row has a recommended tool and an alternative. Use the tools that you already know, if they do the same job.
+
+| Tool | Job | Recommended | Alternative | Levels |
+|---|---|---|---|---|
+| An AI subscription | Gives you a coding agent in the IDE and in the terminal. The plan must include a command-line agent that can run in headless mode. | Claude Pro or Max (Claude Code), ChatGPT Plus or Pro (Codex), or GitHub Copilot (Copilot CLI) | A local model, for example through OpenCode, on a laptop with a strong GPU or a lot of memory | All |
+| A GitHub account | Gets the capstone, and gives branch protection for your own repos | A free GitHub account | Any git server for your own repos | Start, L3 |
+| git | Undo, versions, and a separate workspace for each agent | git from git-scm.com, or from your package manager | - | L2 to L8 |
+| Python 3.10 or later | Runs the capstone and the harness | python.org, or `uv python install 3.12` | - | All |
+| An IDE with an agent | Levels 1 to 4 happen in the IDE | VS Code, with the extension for your subscription: GitHub Copilot, Claude Code or Codex | Cursor, or a JetBrains IDE with an agent | L1 to L4 |
+| A command-line agent | Levels 5 to 8 happen in the terminal. The harness starts it in headless mode. | The agent of your subscription: Claude Code, Codex CLI or Copilot CLI | OpenCode, for local models | L5 to L8 |
+| A terminal | Runs the agents, the app and the tests | macOS: Ghostty, iTerm2 or Terminal. Windows: Windows Terminal with PowerShell 7. Linux: your usual terminal. | - | L5 to L8 |
+| A multi-agent terminal | One named pane for each agent, with the state of each agent: working, waiting for you, or done | herdr, on macOS, Linux and Windows | tmux (macOS, Linux and WSL), wmux (Windows), or the split panes of your terminal | L6, L7 |
+
+Notes for the multi-agent terminal:
+
+- herdr shows when an agent waits for you. tmux and the split panes of a terminal do not.
+- On Windows, herdr runs natively, but its Windows build is not signed. Windows can show a warning when you install it, and a work laptop can block it. Install it before the workshop. If it does not install, use herdr inside WSL2, or wmux, or the split panes of Windows Terminal.
+- At level 6 you need only 3 panes. Any of the alternatives is sufficient.
+
+Notes for Windows:
+
+- In PowerShell, run `python --version`. If the Microsoft Store opens, Python is not installed. Install it from python.org, then open a new terminal.
+- Some agents work better inside WSL2. Use the same place, Windows or WSL2, for the agent, git and Python.
 
 ## In the loop, out of the loop
 
@@ -177,7 +203,7 @@ This is the trust boundary. You stop watching each step, so the checks that earn
   - Context switches. Review in batches. Limit the work in progress to 3.
 - **In the workshop:** C06 import-url, C07 notebook and C08 library, in 3 workspaces. Each agent writes `report.md` when it stops.
 - **Try after:**
-  1. **A multiplexer.** Run each agent in a named pane of a terminal multiplexer, for example tmux, herdr or Zellij. herdr also shows the state of each agent: working, waiting for you, or done.
+  1. **A multi-agent terminal.** Run each agent in a named pane of herdr, or of one of the alternatives in [the tools](#the-tools). herdr also shows the state of each agent: working, waiting for you, or done.
   2. **"Needs me" first.** A notification for "done" only is not sufficient. An agent that waits at a question does nothing until you answer.
   3. **Specialist roles.** Give each agent a role and only the tools for that role. Start with 2 roles: a test engineer that writes tests only, and an auditor that can only read. In the author's experience, of 9 roles, only these 2 helped. More roles gave more overhead.
   4. **Hand-off through files.** Each agent writes `report.md` in a known place. The next agent reads the file. You do not copy results between agents.

@@ -43,7 +43,7 @@ The default command is the fake agent, `kit/testing/fake_agent.py`. It gives a f
 
 ## The levels
 
-[LEVELS.md](LEVELS.md) is the workshop handout. For each of the 8 levels, it gives the signal that you are ready for the next level, the card that you build, and exercises to try after the workshop.
+[LEVELS.md](LEVELS.md) is the workshop handout. Before the workshop, install [the tools](LEVELS.md#the-tools) that it lists. For each of the 8 levels, it gives the signal that you are ready for the next level, the card that you build, and exercises to try after the workshop.
 
 ## The backlog
 
