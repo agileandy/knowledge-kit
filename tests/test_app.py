@@ -82,6 +82,14 @@ class AppTest(unittest.TestCase):
         self.assertEqual(response.status, 200)
         self.assertIn("How to add a feature", response.body)
 
+    def test_feature_package_names_do_not_hide_feature_modules(self):
+        """C17 adds kit/features/annotations.py. A name in the package must not hide that module."""
+        import __future__
+
+        import kit.features
+
+        self.assertNotIsInstance(getattr(kit.features, "annotations", None), __future__._Feature)
+
 
 if __name__ == "__main__":
     unittest.main()

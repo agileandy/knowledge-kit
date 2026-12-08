@@ -9,8 +9,6 @@ and can have:
   ORDER    the menu position, low numbers first (default 50)
 """
 
-from __future__ import annotations
-
 import importlib
 import pkgutil
 
