@@ -87,6 +87,10 @@ class HarnessCheck(unittest.TestCase):
         self.tmp.cleanup()
 
     def harness(self, *args, **fake):
+        """Run the harness with the fake coder. The checks pass --fake, so the harness accepts it."""
+        return self.run_harness(["--fake", *args], fake)
+
+    def run_harness(self, args, fake):
         env = {**os.environ, "PYTHONPATH": str(PROJECT_ROOT), **fake}
         started = time.monotonic()
         result = subprocess.run(
@@ -118,6 +122,18 @@ class HarnessCheck(unittest.TestCase):
 
 
 class BronzeCheck(HarnessCheck):
+    def test_fake_coder_without_fake_option_is_refused(self):
+        start = git(self.repo, "rev-parse", "HEAD").stdout.strip()
+        result = self.run_harness(["--cards", "C10"], {})
+        output = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 2, output)
+        self.assertIn("harness_command", output)
+        self.assertIn("step 3", output)
+        self.assertEqual(git(self.repo, "rev-parse", "HEAD").stdout.strip(), start)
+        self.assertFalse(self.on_branch("tests/test_alpha.py"))
+        self.assertFalse((self.repo / ".harness").exists())
+        self.assert_clean()
+
     def test_does_cards_in_sequence_and_integrates_them(self):
         result = self.harness("--cards", "C10,C12")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
