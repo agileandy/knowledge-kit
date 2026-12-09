@@ -213,8 +213,10 @@ class CardsCheck(unittest.TestCase):
 
     def test_reads_the_real_backlog(self):
         cards = {card.id: card for card in read_cards(PROJECT_ROOT / "BACKLOG.md")}
-        self.assertEqual(len(cards), 40)
+        self.assertEqual(len(cards), 50)
         self.assertEqual(cards["C34"].needs, ["C11", "C33"])
+        self.assertEqual(cards["C45"].level, "L7 (orchestrator)")
+        self.assertEqual(cards["C50"].test_file, "tests/test_code_blocks.py")
         self.assertEqual(cards["C08"].test_file, "tests/test_library_page.py")
         self.assertFalse(cards["C04"].parallel_safe)
 

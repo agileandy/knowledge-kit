@@ -47,7 +47,7 @@ The default command is the fake agent, `kit/testing/fake_agent.py`. It gives a f
 
 ## The backlog
 
-[BACKLOG.md](BACKLOG.md) has 40 cards. Each card has a size, a "Parallel safe" flag, a level and the cards that it needs. Read the conventions at the top of the backlog before you start a card. The Help page in the app tells you how to add a feature.
+[BACKLOG.md](BACKLOG.md) has 50 cards. Each card has a size, a "Parallel safe" flag, a level and the cards that it needs. Read the conventions at the top of the backlog before you start a card. The Help page in the app tells you how to add a feature.
 
 ## Project layout
 
@@ -62,7 +62,7 @@ The default command is the fake agent, `kit/testing/fake_agent.py`. It gives a f
 
 ## Checkpoints
 
-The `checkpoints` branch has a tag for the state after each level: `after-L1` to `after-L6`, and `after-L8`. Level 7 is a demo, so it has no checkpoint. If you fall behind, start the next level from a checkpoint.
+The `checkpoints` branch has a tag for the state after each level: `after-L1` to `after-L6`, and `after-L8`. Level 7 has no checkpoint. Its cards are small, and the level 8 harness can do the cards that are left. If you fall behind, start the next level from a checkpoint.
 
 Caution: Commit your work before you change to a checkpoint.
 
@@ -85,8 +85,10 @@ python -m unittest discover -s harness/checks -p "check_*.py" -t . -k Bronze
 Then put your coding agent's headless command in `harness_command` in `config.json`, and run it:
 
 ```bash
-python -m harness --cards C19,C20,C22 --parallel 3
+python -m harness --next 8 --parallel 3
 ```
+
+`--next 8` does the next 8 parallel-safe cards that are not complete. If you completed level 7, these are C19 to C26. To name the cards, use `--cards C19,C20,C22`.
 
 The checkpoint `after-L8` has one possible answer.
 

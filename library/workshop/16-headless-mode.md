@@ -15,3 +15,14 @@ A script can start many agents. A script can also start an agent at a fixed time
 
 ## Example in Python
 A Python script can call the `subprocess.run` function. Set the `timeout` argument, for example to 600 seconds. Set `capture_output=True` to keep the output. If the timeout ends, Python raises an error and the script must handle it.
+
+```python
+result = subprocess.run(command, timeout=600, capture_output=True, text=True)
+if result.returncode != 0:
+    print("The agent failed")
+```
+
+## Example command
+```bash
+claude -p "Group the test failures by cause" --model sonnet
+```
