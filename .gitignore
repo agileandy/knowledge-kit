@@ -5,3 +5,4 @@ data/
 backups/
 .DS_Store
 .harness/
+report-*.md
