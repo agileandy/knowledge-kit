@@ -1,6 +1,6 @@
 # Knowledge Kit backlog
 
-Knowledge Kit is a personal knowledge tool with RAG. It is a local web app in Python, standard library only. This backlog has 40 cards. Nobody completes it by hand in the workshop. This is intentional.
+Knowledge Kit is a personal knowledge tool with RAG. It is a local web app in Python, standard library only. This backlog has 50 cards. Nobody completes it by hand in the workshop. This is intentional.
 
 ## How to read a card
 
@@ -68,6 +68,16 @@ Knowledge Kit is a personal knowledge tool with RAG. It is a local web app in Py
 | C38 | graph-ask | L | No | After | C05, C37 |
 | C39 | embeddings | L | Yes | After | C02 |
 | C40 | hybrid | M | No | After | C03, C39 |
+| C41 | recent | S | Yes | L7 (orchestrator) | C02 |
+| C42 | reading-time | S | Yes | L7 (orchestrator) | C02 |
+| C43 | phrase | S | Yes | L7 (orchestrator) | C02 |
+| C44 | urls | S | Yes | L7 (orchestrator) | C02 |
+| C45 | todos | S | Yes | L7 (orchestrator) | C02 |
+| C46 | questions | S | Yes | L7 (orchestrator) | C02 |
+| C47 | timeline | S | Yes | L7 (orchestrator) | C02 |
+| C48 | quotes | S | Yes | L7 (orchestrator) | C02 |
+| C49 | acronyms | S | Yes | L7 (orchestrator) | C02 |
+| C50 | code-blocks | S | Yes | L7 (orchestrator) | C02 |
 
 ## Session core (L1 to L5)
 
@@ -469,3 +479,109 @@ Acceptance:
 - The score is `w x keyword score + (1 - w) x embedding score`. Both scores are scaled from 0 to 1. `w` is in `config.json`, and the default is 0.5.
 - If a passage has no vector, the search uses the keyword score only and shows a notice.
 - Tests: tests/test_hybrid.py passes. The C03 tests also pass.
+
+## Orchestrator cards (L7)
+
+At level 7, an orchestrator agent starts one worker for each of these cards. Each card only reads the library and adds one page, so all 10 can run at the same time.
+
+## C41 recent
+Size: S | Parallel safe: yes | Level: L7 (orchestrator) | Needs: C02
+Outcome: A user sees the documents that changed most recently.
+Acceptance:
+- The "Recent" page lists the 10 documents with the newest file modification time, newest first.
+- Each row shows the title, the path and the date and time of the change.
+- If the file of a document is not on the disk, the row shows "File not found" in place of the date. The page does not stop.
+- An empty library shows "The library is empty".
+- Tests: tests/test_recent.py passes. The tests set the file times.
+
+## C42 reading-time
+Size: S | Parallel safe: yes | Level: L7 (orchestrator) | Needs: C02
+Outcome: A user sees how long each document takes to read.
+Acceptance:
+- The "Reading time" page lists each document with its word count and its reading time, longest first.
+- The reading time is the word count divided by 200, rounded up to whole minutes. The minimum is 1 minute.
+- Count the words in the document text, not in the passages. A word is a run of letters or digits.
+- The page shows the total reading time of the library in hours and minutes.
+- An empty library shows "The library is empty".
+- Tests: tests/test_reading_time.py passes.
+
+## C43 phrase
+Size: S | Parallel safe: yes | Level: L7 (orchestrator) | Needs: C02
+Outcome: A user finds each place where an exact phrase occurs.
+Acceptance:
+- The "Phrase" page has a text field. It lists each passage that contains the exact phrase, with its document title.
+- The match ignores upper and lower case and extra spaces. It does not match a part of a word: "art" does not match "start".
+- The page shows the number of matches. It shows the phrase in bold in each passage.
+- An empty phrase shows an error message. No match shows "No passages contain this phrase".
+- Tests: tests/test_phrase.py passes.
+
+## C44 urls
+Size: S | Parallel safe: yes | Level: L7 (orchestrator) | Needs: C02
+Outcome: A user sees all the web links in the library.
+Acceptance:
+- The "Links" page lists each `http://` or `https://` address in the documents, grouped by document title.
+- A markdown link `[text](address)` shows its text and its address. A bare address shows the address only.
+- An address that occurs more than one time in a document shows one time, with its count.
+- The page does not open the addresses. Tests do not use the network.
+- A library with no addresses shows "No links".
+- Tests: tests/test_urls.py passes.
+
+## C45 todos
+Size: S | Parallel safe: yes | Level: L7 (orchestrator) | Needs: C02
+Outcome: A user sees all the open tasks in their notes on one page.
+Acceptance:
+- The "Todos" page lists each line that starts with `- [ ]`, or that contains `TODO:`, grouped by document title.
+- A line that starts with `- [x]` is a done task. The page does not show it.
+- Each document group shows its open task count. A document with no open tasks is not on the page.
+- An empty library, or a library with no open tasks, shows "No open tasks".
+- Tests: tests/test_todos.py passes.
+
+## C46 questions
+Size: S | Parallel safe: yes | Level: L7 (orchestrator) | Needs: C02
+Outcome: A user sees the questions that their notes ask.
+Acceptance:
+- The "Questions" page lists each sentence that ends with "?", grouped by document title.
+- A sentence starts after ".", "!", "?" or a line break. A line in a code block is not a sentence.
+- The same question in one document shows one time.
+- A library with no questions shows "No questions".
+- Tests: tests/test_questions.py passes.
+
+## C47 timeline
+Size: S | Parallel safe: yes | Level: L7 (orchestrator) | Needs: C02
+Outcome: A user sees the dates in the library in time order.
+Acceptance:
+- The "Timeline" page finds dates in the form `YYYY-MM-DD` in the documents.
+- It lists them oldest first. Each row shows the date, the document title and the line that contains the date.
+- A text that has the form of a date but is not a real date, for example `2026-13-40`, is not on the page.
+- A library with no dates shows "No dates".
+- Tests: tests/test_timeline.py passes.
+
+## C48 quotes
+Size: S | Parallel safe: yes | Level: L7 (orchestrator) | Needs: C02
+Outcome: A user sees all the quotes in the library, with their sources.
+Acceptance:
+- The "Quotes" page lists each markdown block quote: one or more lines in sequence that start with `> `.
+- The lines of one block quote show as one quote, without the `> `.
+- Each quote shows its document title, and the heading above it if there is one.
+- A library with no block quotes shows "No quotes".
+- Tests: tests/test_quotes.py passes.
+
+## C49 acronyms
+Size: S | Parallel safe: yes | Level: L7 (orchestrator) | Needs: C02
+Outcome: A user sees each acronym in the library and what it means.
+Acceptance:
+- The "Acronyms" page lists each word of 2 to 6 capital letters, sorted from A to Z, with its count.
+- If the library contains the long form before the acronym in brackets, for example "retrieval-augmented generation (RAG)", the page shows the long form.
+- An acronym with no long form shows "Not defined".
+- A library with no acronyms shows "No acronyms".
+- Tests: tests/test_acronyms.py passes.
+
+## C50 code-blocks
+Size: S | Parallel safe: yes | Level: L7 (orchestrator) | Needs: C02
+Outcome: A user finds the code examples in their notes.
+Acceptance:
+- The "Code blocks" page lists each fenced code block (between two lines of three backticks), grouped by language.
+- The language is the word after the first three backticks. A block with no word is in the group "text".
+- Each block shows its document title and its code. The page escapes the code (convention 7).
+- A library with no code blocks shows "No code blocks".
+- Tests: tests/test_code_blocks.py passes.

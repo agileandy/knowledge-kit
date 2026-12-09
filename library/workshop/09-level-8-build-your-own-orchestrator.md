@@ -11,3 +11,15 @@ Level 8 is the highest level in the list. The limit is now the quality of the ta
 
 ## Practical tip
 Start with a small harness that runs one task. Add a test run. Add one retry. Then add the task dependencies and the parallel runs. Test the harness on a small project first.
+
+TODO: give each task a time budget, and stop a task that spends it.
+
+## Two rules to remember
+> Agents propose, code decides.
+> Code where you can, agents where you must.
+
+## Example ledger
+A ledger records the state of each task with its date:
+- 2026-12-01: C19 queued.
+- 2026-12-01: C19 merged.
+- 2026-12-02: C21 blocked, because its needs are not complete.
