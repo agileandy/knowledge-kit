@@ -121,7 +121,7 @@ In the loop. You stop the approvals. Safety moves from your click into configura
   - Branch protection. Protect `main` on the server.
   - Prompt injection. Text that the agent reads can give it orders.
   - Checkpoints. Commit after each green step.
-- **In the workshop:** C03 search. Rules replace the approvals. You prove that the agent cannot push.
+- **In the workshop:** C03 search. Rules replace the approvals: allow file edits in the capstone folder and the test command, deny `git push`. You prove that the agent cannot push. The proof is the permission message of the tool, not a refusal from the agent.
 - **Try after:**
   1. **A deny list.** List the 5 worst commands an agent could run in your repo, for example drop the database, force-push `main`, delete `.env` or deploy to production. Deny each one. Prove each deny with a prompt.
   2. **A hook.** Write a hook that checks each command before it runs and blocks one dangerous pattern. A hook is code, so it can check things that a deny rule cannot see.
@@ -176,7 +176,11 @@ In the loop. The IDE goes away. The agent becomes programmable: any script, pipe
   - Transcripts. The log is your audit trail.
   - Cost. Know the cost of each task.
   - Exit codes, not words. "The tests pass" can be false.
-- **In the workshop:** C05 ask. A context file, a plan, then your agent in `config.json` in headless mode.
+- **In the workshop:** C05 ask. A context file (`CLAUDE.md`, `AGENTS.md` or the rules file of your tool), a plan, then your agent in `config.json` in headless mode, for example `"agent_command": ["claude", "-p", "{prompt}"]`.
+- **No approvals at L5:** use the setting of your tool, only in the capstone folder.
+  - Claude Code: `--permission-mode acceptEdits`, with the allow rules from L3. Or press Shift+Tab until the mode is "accept edits".
+  - Codex CLI: `--ask-for-approval never --sandbox workspace-write`.
+  - GitHub Copilot CLI: `--allow-all-tools`, with `--deny-tool "shell(git push)"`.
 - **Try after:**
   1. **Script the agent.** Put one headless agent command in a script or a CI step. Read only the result. For example, pipe the test output into the agent: `python -m unittest 2>&1 | <your headless command> "Group the failures by cause"`. What else would you script? Release notes, issue triage and flaky test reports are good first tasks.
   2. **Your first notification.** Add a stop hook that tells you when the agent stops. A phone push (for example ntfy) or a desktop alert is sufficient. The question changes from "Is the agent right?" to "Is the agent done?"
@@ -201,12 +205,12 @@ This is the trust boundary. You stop watching each step, so the checks that earn
   - Hand-off. Agents hand off through files and the tracker, not through you.
   - Merge order. Land one branch at a time. Rebase the next branch on the new `main`.
   - Context switches. Review in batches. Limit the work in progress to 3.
-- **In the workshop:** C06 import-url, C07 notebook and C08 library, in 3 workspaces. Each agent writes `report.md` when it stops.
+- **In the workshop:** C06 import-url, C07 notebook and C08 library, in 3 workspaces, for example `git worktree add ../kk-C06 -b C06`. Each agent runs no git commands, and writes `report-<card>.md` when it stops. You commit in each workspace, then integrate with `git merge C06`. One report name for all agents gives a merge conflict.
 - **Try after:**
   1. **A multi-agent terminal.** Run each agent in a named pane of herdr, or of one of the alternatives in [the tools](#the-tools). herdr also shows the state of each agent: working, waiting for you, or done.
   2. **"Needs me" first.** A notification for "done" only is not sufficient. An agent that waits at a question does nothing until you answer.
   3. **Specialist roles.** Give each agent a role and only the tools for that role. Start with 2 roles: a test engineer that writes tests only, and an auditor that can only read. In the author's experience, of 9 roles, only these 2 helped. More roles gave more overhead.
-  4. **Hand-off through files.** Each agent writes `report.md` in a known place. The next agent reads the file. You do not copy results between agents.
+  4. **Hand-off through files.** Each agent writes `report-<card>.md` in a known place. The next agent reads the file. You do not copy results between agents.
   5. **Split a feature.** Take one feature and split it into 3 tasks that do not change the same files. Most people find one shared file. That file decides the order.
   6. **Limit the work in progress.** Run a maximum of 3 tasks at the same time. More than 3, and your reviews get shallow.
 
@@ -224,7 +228,7 @@ Out of the loop. You are now a dispatcher. The system needs operations, not only
   - A failure policy. Retry, then a stronger model, then a person.
   - Shared limits. Rate limits, token budgets, CI minutes, test databases and ports.
   - Mistakes scale too. A bad brief runs ten times in parallel.
-- **In the workshop:** A demo. You list each job that you do by hand. The list is the specification for level 8.
+- **In the workshop:** C09 to C18 by hand. Then an orchestrator agent starts one worker for each card from C41 to C50, and you talk only to the orchestrator. You list each job that you did by hand. The list is the specification for level 8.
 - **Try after:**
   1. **A coordinator that does no work.** Make an agent that can only start workers and read their results. It cannot edit code. Give it 5 cards. Each worker is short-lived: a new session, a written brief, a time limit, and a short result. At the time limit, the worker reports BLOCKED. In the author's 10-hour run, the coordinator used only 300,000 tokens, because the work stayed with the workers. Ask for the result and the evidence, not the working.
   2. **Observability.** For each agent, answer 4 questions without opening its pane: What is it doing? When did it last make progress? Does it need me? Did it pass? Keep a board with the columns queued, building, review, merged and blocked.
@@ -249,6 +253,7 @@ People decide what and why. AI does the work. Code proves that it is done.
   - Errors scale. A bad brief runs on each card.
   - Cost. Give each card a budget, and measure the cost of each merged card.
   - A weak check is dangerous. It passes bad work, and it does so every time.
+  - The agent writes the tests that grade its own card. A command decides, but the agent wrote the check. Read the tests of a sample of cards, or give the tests to a separate test writer.
 - **In the workshop:** The harness, Bronze to Gold.
 - **Try after:**
   1. **Inject from the command line.** Make the harness choose the model and the thinking level from the card size. For example, a fast model for size S, and a strong model with a high thinking level for size L. The prompt carries the context: the conventions and the card, and nothing else.
@@ -278,7 +283,7 @@ Each level's lesson is a part of the harness:
 
 | Tool | Headless command with a model, a thinking level and tool limits |
 |---|---|
-| Claude Code | `claude -p "<prompt>" --model <model> --effort high --allowedTools "<tools>"` |
+| Claude Code | `claude -p "<prompt>" --model <model> --effort high --allowedTools "Read,Glob,Grep,Edit,Write,Bash(python *)"` |
 | Codex CLI | `codex exec -m <model> -c model_reasoning_effort=high --sandbox workspace-write "<prompt>"` |
 | GitHub Copilot CLI | `copilot -p "<prompt>" --model <model> --reasoning-effort high --allow-tool "write, shell(python:*)" --deny-tool "shell(git push)"` |
 
