@@ -122,7 +122,7 @@ In the loop. You stop the approvals. Safety moves from your click into configura
   - Branch protection. Protect `main` on the server.
   - Prompt injection. Text that the agent reads can give it orders.
   - Checkpoints. Commit after each green step.
-- **In the workshop:** C03 search. Rules replace the approvals: allow file edits in the capstone folder and the test command, deny `git push`. Your tool asks you to approve the rules file. This is correct. Read the rules, then approve. You prove that the agent cannot push. The proof is that the tool refuses, with no prompt to you. A refusal from the agent is not proof. The same rules serve L6 and L7, because each agent there starts in the capstone folder.
+- **In the workshop:** C03 search. Rules replace the approvals: allow file edits in the capstone folder, `python -m unittest` and `python3 -m unittest`, deny `git push`. Approve any other safe command once. The goal is fewer approvals, not zero. Your tool asks you to approve the rules file. This is correct. Read the rules, then approve. You prove that the agent cannot push. The proof is that the tool refuses, with no prompt to you. A refusal from the agent is not proof. The same rules serve L6 and L7, because each agent there starts in the capstone folder.
 - **Try after:**
   1. **A deny list.** List the 5 worst commands an agent could run in your repo, for example drop the database, force-push `main`, delete `.env` or deploy to production. Deny each one. Prove each deny with a prompt.
   2. **A hook.** Write a hook that checks each command before it runs and blocks one dangerous pattern. A hook is code, so it can check things that a deny rule cannot see.
@@ -178,7 +178,7 @@ In the loop. The IDE goes away. The agent becomes programmable: any script, pipe
   - Cost. Know the cost of each task.
   - Exit codes, not words. "The tests pass" can be false.
 - **In the workshop:** C05 ask. A context file (`CLAUDE.md`, `AGENTS.md` or the rules file of your tool), a plan, then your agent in `config.json` in headless mode, for example `"agent_command": ["claude", "-p", "{prompt}"]`.
-- **No approvals at L5:** use the setting of your tool, only in the capstone folder.
+- **No approvals at L5:** use the setting of your tool, only in the capstone folder. Approve any other safe command once. The goal is fewer approvals, not zero.
   - Claude Code: `--permission-mode acceptEdits`, with the allow rules from L3. Or press Shift+Tab until the mode is "accept edits".
   - Codex CLI: `--ask-for-approval never --sandbox workspace-write`.
   - GitHub Copilot CLI: `--allow-all-tools`, with `--deny-tool "shell(git push)"`.
@@ -206,7 +206,7 @@ This is the trust boundary. You stop watching each step, so the checks that earn
   - Hand-off. Agents hand off through files and the tracker, not through you.
   - Merge order. Land one branch at a time. Rebase the next branch on the new `main`.
   - Context switches. Review in batches. Limit the work in progress to 3.
-- **In the workshop:** C06 import-url, C07 notebook and C08 library. You start 3 agents in the capstone folder, so that the L3 rules apply. Each agent gets its card and this brief: "Run `git worktree add .worktrees/C06 -b C06`, then cd into it and work only there. Run no other git command. Run `python -m unittest` before you stop. Then write `report-C06.md`: what you did, the test result, and any question." Git ignores `.worktrees/` and the reports, so the reports stay in their workspaces. You commit in each workspace (`git add -A`, then `git commit -m "C06"`), then integrate with `git merge C06` in the capstone folder. After the workshop, remove each workspace and its branch: `git worktree remove .worktrees/C06`, then `git branch -d C06`.
+- **In the workshop:** C06 import-url, C07 notebook and C08 library. First you make the 3 workspaces: `git worktree add .worktrees/C06 -b C06`, then the same for C07 and C08. Then you start 3 agents in the capstone folder, so that the L3 rules apply. Start each agent with the no-approval setting of L5, and name its pane or window with its card. Tell each agent: "Read `WORKER_BRIEF.md` and do card C06." [WORKER_BRIEF.md](WORKER_BRIEF.md) is the one brief for each worker at L6 and L7. Read the report in `.worktrees/C06/report-C06.md`. Git ignores `.worktrees/` and the reports, so the reports stay in their workspaces. You commit in each workspace (`git add -A`, then `git commit -m "C06"`), then integrate with `git merge --no-edit C06` in the capstone folder. After the workshop, remove each workspace and its branch: `git worktree remove .worktrees/C06`, then `git branch -d C06`.
 - **Try after:**
   1. **A multi-agent terminal.** Run each agent in a named pane of herdr, or of one of the alternatives in [the tools](#the-tools). herdr also shows the state of each agent: working, waiting for you, or done.
   2. **"Needs me" first.** A notification for "done" only is not sufficient. An agent that waits at a question does nothing until you answer.
@@ -229,7 +229,28 @@ Out of the loop. You are now a dispatcher. The system needs operations, not only
   - A failure policy. Retry, then a stronger model, then a person.
   - Shared limits. Rate limits, token budgets, CI minutes, test databases and ports.
   - Mistakes scale too. A bad brief runs ten times in parallel.
-- **In the workshop:** C09 to C18 by hand. Then an orchestrator agent starts one worker for each card from C41 to C50, and you talk only to the orchestrator. The orchestrator does no card work, and it does not change or judge the tests. You tell it when to stop and ask you, for example "Stop and ask me if a card fails its tests 2 times, or if a question changes the result." It starts, reads and answers each worker through herdr or tmux, and each worker gets the L6 brief. No herdr or tmux? Pair with a neighbour. You list each job that you did by hand. The list is the specification for level 8.
+- **In the workshop:** C09 to C18 by hand. For each card, you make its workspace, start its agent and tell it to read [WORKER_BRIEF.md](WORKER_BRIEF.md), as at L6. Then an orchestrator agent starts one worker for each card from C41 to C50, and you talk only to the orchestrator. No herdr or tmux? Pair with a neighbour. You list each job that you did by hand. The list is the specification for level 8.
+- **The orchestrator at L7:**
+  - Start it with allow rules for the commands that it needs. With herdr, use `"Bash(herdr *)"` in place of `"Bash(tmux *)"`. `Bash(python* -m unittest*)` allows `python -m unittest` and `python3 -m unittest`.
+
+    ```bash
+    claude --permission-mode acceptEdits --allowedTools "Bash(tmux *)" \
+     "Bash(git worktree *)" "Bash(git add *)" "Bash(git commit *)" \
+     "Bash(git merge *)" "Bash(python* -m unittest*)"
+    ```
+
+  - Its rule: "Do no card work. Do not change or judge code or tests. Run each command alone, with no loops or variables. Write no files outside the capstone folder."
+  - Its job: "A worker for each card from C41 to C50, 5 at a time at most. Make each workspace as at level 6. Tell each worker to read `WORKER_BRIEF.md`. Check each worker every 20 seconds. Answer the workers that wait. Test and integrate each card that passes. Stop and ask me if a card fails its tests 2 times, or if a question blocks a card."
+  - It starts, reads and answers each worker through herdr or tmux. The tmux lines:
+
+    ```bash
+    tmux new-window -c "$PWD" -n C41 'claude --permission-mode acceptEdits'
+    tmux list-windows -a -F '#{window_name}'
+    tmux capture-pane -p -t C41 -S -40
+    tmux send-keys -t C41 "Go on" Enter
+    ```
+
+  - With herdr, tell it "Run `herdr --skill`". A herdr agent name is lowercase, for example `c41`. `herdr agent start` needs an empty pane.
 - **Try after:**
   1. **A coordinator that does no work.** Make an agent that can only start workers and read their results. It cannot edit code. Give it 5 cards. Each worker is short-lived: a new session, a written brief, a time limit, and a short result. At the time limit, the worker reports BLOCKED. In the author's 10-hour run, the coordinator used only 300,000 tokens, because the work stayed with the workers. Ask for the result and the evidence, not the working.
   2. **Observability.** For each agent, answer 4 questions without opening its pane: What is it doing? When did it last make progress? Does it need me? Did it pass? Keep a board with the columns queued, building, review, merged and blocked.
@@ -284,7 +305,7 @@ Each level's lesson is a part of the harness:
 
 | Tool | Headless command with a model, a thinking level and tool limits |
 |---|---|
-| Claude Code | `claude -p "<prompt>" --model <model> --effort high --allowedTools "Read,Glob,Grep,Edit,Write,Bash(python *)"` |
+| Claude Code | `claude -p "<prompt>" --model <model> --effort high --allowedTools "Read,Glob,Grep,Edit,Write,Bash(python *),Bash(python3 *)"` |
 | Codex CLI | `codex exec -m <model> -c model_reasoning_effort=high --sandbox workspace-write "<prompt>"` |
 | GitHub Copilot CLI | `copilot -p "<prompt>" --model <model> --reasoning-effort high --allow-tool "write, shell(python:*)" --deny-tool "shell(git push)"` |
 
