@@ -37,12 +37,13 @@ Install these tools before the workshop. Each row has a recommended tool and an 
 | An IDE with an agent | Levels 1 to 4 happen in the IDE | VS Code, with the extension for your subscription: GitHub Copilot, Claude Code or Codex | Cursor, or a JetBrains IDE with an agent | L1 to L4 |
 | A command-line agent | Levels 5 to 8 happen in the terminal. The harness starts it in headless mode. | The agent of your subscription: Claude Code, Codex CLI or Copilot CLI | OpenCode, for local models | L5 to L8 |
 | A terminal | Runs the agents, the app and the tests | macOS: Ghostty, iTerm2 or Terminal. Windows: Windows Terminal with PowerShell 7. Linux: your usual terminal. | - | L5 to L8 |
-| A multi-agent terminal | One named pane for each agent, with the state of each agent: working, waiting for you, or done | herdr, on macOS, Linux and Windows | tmux (macOS, Linux and WSL), wmux (Windows), or the split panes of your terminal | L6, L7 |
+| A multi-agent terminal | One named pane for each agent, with the state of each agent: working, waiting for you, or done | herdr, on macOS, Linux and Windows. Required: herdr or tmux. | tmux (macOS, Linux and WSL). At L6 only: wmux (Windows), or the split panes of your terminal | L6, L7 |
 
 Notes for the multi-agent terminal:
 
+- Install herdr or tmux. At L7, the orchestrator agent starts, reads and answers the other agents with herdr or tmux commands. It cannot do this with wmux or with the split panes of a terminal. No herdr or tmux? Pair with a neighbour.
 - herdr shows when an agent waits for you. tmux and the split panes of a terminal do not.
-- On Windows, herdr runs natively, but its Windows build is not signed. Windows can show a warning when you install it, and a work laptop can block it. Install it before the workshop. If it does not install, use herdr inside WSL2, or wmux, or the split panes of Windows Terminal.
+- On Windows, herdr runs natively, but its Windows build is not signed. Windows can show a warning when you install it, and a work laptop can block it. Install it before the workshop. If it does not install, use herdr or tmux inside WSL2.
 - At level 6 you need only 3 panes. Any of the alternatives is sufficient.
 
 Notes for Windows:
@@ -121,7 +122,7 @@ In the loop. You stop the approvals. Safety moves from your click into configura
   - Branch protection. Protect `main` on the server.
   - Prompt injection. Text that the agent reads can give it orders.
   - Checkpoints. Commit after each green step.
-- **In the workshop:** C03 search. Rules replace the approvals: allow file edits in the capstone folder and the test command, deny `git push`. The tool asks you to approve the write of the rules file. Approve it. You prove that the agent cannot push. The proof is that the tool refuses, with no prompt to you. A refusal from the agent is not proof. Then commit the rules file, so that each workspace at level 6 gets the rules. In Claude Code, use `.claude/settings.json`, not `settings.local.json`, because git ignores `settings.local.json`.
+- **In the workshop:** C03 search. Rules replace the approvals: allow file edits in the capstone folder and the test command, deny `git push`. Your tool asks you to approve the rules file. This is correct. Read the rules, then approve. You prove that the agent cannot push. The proof is that the tool refuses, with no prompt to you. A refusal from the agent is not proof. The same rules serve L6 and L7, because each agent there starts in the capstone folder.
 - **Try after:**
   1. **A deny list.** List the 5 worst commands an agent could run in your repo, for example drop the database, force-push `main`, delete `.env` or deploy to production. Deny each one. Prove each deny with a prompt.
   2. **A hook.** Write a hook that checks each command before it runs and blocks one dangerous pattern. A hook is code, so it can check things that a deny rule cannot see.
@@ -205,7 +206,7 @@ This is the trust boundary. You stop watching each step, so the checks that earn
   - Hand-off. Agents hand off through files and the tracker, not through you.
   - Merge order. Land one branch at a time. Rebase the next branch on the new `main`.
   - Context switches. Review in batches. Limit the work in progress to 3.
-- **In the workshop:** C06 import-url, C07 notebook and C08 library, in 3 workspaces, for example `git worktree add ../kk-C06 -b C06`. First commit your work with the rules file from L3, because a workspace gets only the committed files. Each agent runs no git commands, and writes `report-<card>.md` when it stops. Git ignores these reports, so they stay in their workspaces. You commit in each workspace (`git add -A`, then `git commit -m "C06"`), then integrate with `git merge C06`. After the workshop, remove each workspace and its branch: `git worktree remove ../kk-C06`, then `git branch -d C06`.
+- **In the workshop:** C06 import-url, C07 notebook and C08 library. You start 3 agents in the capstone folder, so that the L3 rules apply. Each agent gets its card and this brief: "Run `git worktree add .worktrees/C06 -b C06`, then cd into it and work only there. Run no other git command. Run `python -m unittest` before you stop. Then write `report-C06.md`: what you did, the test result, and any question." Git ignores `.worktrees/` and the reports, so the reports stay in their workspaces. You commit in each workspace (`git add -A`, then `git commit -m "C06"`), then integrate with `git merge C06` in the capstone folder. After the workshop, remove each workspace and its branch: `git worktree remove .worktrees/C06`, then `git branch -d C06`.
 - **Try after:**
   1. **A multi-agent terminal.** Run each agent in a named pane of herdr, or of one of the alternatives in [the tools](#the-tools). herdr also shows the state of each agent: working, waiting for you, or done.
   2. **"Needs me" first.** A notification for "done" only is not sufficient. An agent that waits at a question does nothing until you answer.
@@ -228,7 +229,7 @@ Out of the loop. You are now a dispatcher. The system needs operations, not only
   - A failure policy. Retry, then a stronger model, then a person.
   - Shared limits. Rate limits, token budgets, CI minutes, test databases and ports.
   - Mistakes scale too. A bad brief runs ten times in parallel.
-- **In the workshop:** C09 to C18 by hand. Then an orchestrator agent starts one worker for each card from C41 to C50, and you talk only to the orchestrator. The orchestrator does no card work, and it does not change or judge the tests. You tell it when to stop and ask you, for example "Stop and ask me if a card fails its tests 2 times, or if a question changes the result." With no multi-agent terminal, it gives each worker its own workspace, as at L6, and runs each worker as a sub-agent. The text that each sub-agent returns is its report. Let the orchestrator run only the test command, `git add` and `git commit` with no approval. You list each job that you did by hand. The list is the specification for level 8.
+- **In the workshop:** C09 to C18 by hand. Then an orchestrator agent starts one worker for each card from C41 to C50, and you talk only to the orchestrator. The orchestrator does no card work, and it does not change or judge the tests. You tell it when to stop and ask you, for example "Stop and ask me if a card fails its tests 2 times, or if a question changes the result." It starts, reads and answers each worker through herdr or tmux, and each worker gets the L6 brief. No herdr or tmux? Pair with a neighbour. You list each job that you did by hand. The list is the specification for level 8.
 - **Try after:**
   1. **A coordinator that does no work.** Make an agent that can only start workers and read their results. It cannot edit code. Give it 5 cards. Each worker is short-lived: a new session, a written brief, a time limit, and a short result. At the time limit, the worker reports BLOCKED. In the author's 10-hour run, the coordinator used only 300,000 tokens, because the work stayed with the workers. Ask for the result and the evidence, not the working.
   2. **Observability.** For each agent, answer 4 questions without opening its pane: What is it doing? When did it last make progress? Does it need me? Did it pass? Keep a board with the columns queued, building, review, merged and blocked.
