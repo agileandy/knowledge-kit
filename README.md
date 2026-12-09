@@ -82,13 +82,15 @@ Check the harness one tier at a time (Bronze, Silver, Gold):
 python -m unittest discover -s harness/checks -p "check_*.py" -t . -k Bronze
 ```
 
-Then put your coding agent's headless command in `harness_command` in `config.json`, and run it:
+Then put your coding agent's headless command in `harness_command` in `config.json`. Commit your work. Run one line for each tier that you complete, in this order:
 
 ```bash
-python -m harness --next 8 --parallel 3
+python -m harness --cards C19,C20,C21                   # Bronze
+python -m harness --cards C22,C23,C24,C25 --parallel 3  # Silver
+python -m harness --cards C26 --retry                   # Gold
 ```
 
-`--next 8` does the next 8 parallel-safe cards that are not complete. If you completed level 7, these are C19 to C26. To name the cards, use `--cards C19,C20,C22`.
+The harness does each card that you name, also a card that is complete. So the 3 lines do not share a card. `--next N` does the first N parallel-safe cards that are not complete, in the order of the backlog. It needs Silver. From the `after-L8` checkpoint, it selects C09 to C18 first.
 
 The checkpoint `after-L8` has one possible answer.
 

@@ -121,7 +121,7 @@ In the loop. You stop the approvals. Safety moves from your click into configura
   - Branch protection. Protect `main` on the server.
   - Prompt injection. Text that the agent reads can give it orders.
   - Checkpoints. Commit after each green step.
-- **In the workshop:** C03 search. Rules replace the approvals: allow file edits in the capstone folder and the test command, deny `git push`. You prove that the agent cannot push. The proof is the permission message of the tool, not a refusal from the agent.
+- **In the workshop:** C03 search. Rules replace the approvals: allow file edits in the capstone folder and the test command, deny `git push`. The tool asks you to approve the write of the rules file. Approve it. You prove that the agent cannot push. The proof is that the tool refuses, with no prompt to you. A refusal from the agent is not proof. Then commit the rules file, so that each workspace at level 6 gets the rules. In Claude Code, use `.claude/settings.json`, not `settings.local.json`, because git ignores `settings.local.json`.
 - **Try after:**
   1. **A deny list.** List the 5 worst commands an agent could run in your repo, for example drop the database, force-push `main`, delete `.env` or deploy to production. Deny each one. Prove each deny with a prompt.
   2. **A hook.** Write a hook that checks each command before it runs and blocks one dangerous pattern. A hook is code, so it can check things that a deny rule cannot see.
@@ -205,7 +205,7 @@ This is the trust boundary. You stop watching each step, so the checks that earn
   - Hand-off. Agents hand off through files and the tracker, not through you.
   - Merge order. Land one branch at a time. Rebase the next branch on the new `main`.
   - Context switches. Review in batches. Limit the work in progress to 3.
-- **In the workshop:** C06 import-url, C07 notebook and C08 library, in 3 workspaces, for example `git worktree add ../kk-C06 -b C06`. Each agent runs no git commands, and writes `report-<card>.md` when it stops. You commit in each workspace, then integrate with `git merge C06`. One report name for all agents gives a merge conflict.
+- **In the workshop:** C06 import-url, C07 notebook and C08 library, in 3 workspaces, for example `git worktree add ../kk-C06 -b C06`. First commit your work with the rules file from L3, because a workspace gets only the committed files. Each agent runs no git commands, and writes `report-<card>.md` when it stops. Git ignores these reports, so they stay in their workspaces. You commit in each workspace (`git add -A`, then `git commit -m "C06"`), then integrate with `git merge C06`. After the workshop, remove each workspace and its branch: `git worktree remove ../kk-C06`, then `git branch -d C06`.
 - **Try after:**
   1. **A multi-agent terminal.** Run each agent in a named pane of herdr, or of one of the alternatives in [the tools](#the-tools). herdr also shows the state of each agent: working, waiting for you, or done.
   2. **"Needs me" first.** A notification for "done" only is not sufficient. An agent that waits at a question does nothing until you answer.
@@ -228,7 +228,7 @@ Out of the loop. You are now a dispatcher. The system needs operations, not only
   - A failure policy. Retry, then a stronger model, then a person.
   - Shared limits. Rate limits, token budgets, CI minutes, test databases and ports.
   - Mistakes scale too. A bad brief runs ten times in parallel.
-- **In the workshop:** C09 to C18 by hand. Then an orchestrator agent starts one worker for each card from C41 to C50, and you talk only to the orchestrator. You list each job that you did by hand. The list is the specification for level 8.
+- **In the workshop:** C09 to C18 by hand. Then an orchestrator agent starts one worker for each card from C41 to C50, and you talk only to the orchestrator. The orchestrator does no card work, and it does not change or judge the tests. You tell it when to stop and ask you, for example "Stop and ask me if a card fails its tests 2 times, or if a question changes the result." With no multi-agent terminal, it gives each worker its own workspace, as at L6, and runs each worker as a sub-agent. The text that each sub-agent returns is its report. Let the orchestrator run only the test command, `git add` and `git commit` with no approval. You list each job that you did by hand. The list is the specification for level 8.
 - **Try after:**
   1. **A coordinator that does no work.** Make an agent that can only start workers and read their results. It cannot edit code. Give it 5 cards. Each worker is short-lived: a new session, a written brief, a time limit, and a short result. At the time limit, the worker reports BLOCKED. In the author's 10-hour run, the coordinator used only 300,000 tokens, because the work stayed with the workers. Ask for the result and the evidence, not the working.
   2. **Observability.** For each agent, answer 4 questions without opening its pane: What is it doing? When did it last make progress? Does it need me? Did it pass? Keep a board with the columns queued, building, review, merged and blocked.
@@ -254,7 +254,7 @@ People decide what and why. AI does the work. Code proves that it is done.
   - Cost. Give each card a budget, and measure the cost of each merged card.
   - A weak check is dangerous. It passes bad work, and it does so every time.
   - The agent writes the tests that grade its own card. A command decides, but the agent wrote the check. Read the tests of a sample of cards, or give the tests to a separate test writer.
-- **In the workshop:** The harness, Bronze to Gold.
+- **In the workshop:** The harness, Bronze to Gold. Each tier runs its own cards: Bronze C19 to C21, Silver C22 to C25, and Gold C26. The commands are in the [README](README.md#level-8-the-harness).
 - **Try after:**
   1. **Inject from the command line.** Make the harness choose the model and the thinking level from the card size. For example, a fast model for size S, and a strong model with a high thinking level for size L. The prompt carries the context: the conventions and the card, and nothing else.
   2. **More deterministic steps.** Add a check before the agent, for example the card names a test file. Add checks after the agent, for example format, lint, tests and a merge test.

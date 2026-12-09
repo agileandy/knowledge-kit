@@ -13,11 +13,11 @@ Knowledge Kit is a personal knowledge tool with RAG. It is a local web app in Py
 
 ## Conventions for all cards
 
-1. The core logic is in `kit/core/`. Each feature is one module in `kit/features/<slug>.py`. The app finds each feature module automatically and adds it to the menu.
+1. The core logic is in `kit/core/`. Each feature is one module in `kit/features/<slug>.py`. In the module name, use `_` in place of `-`, for example `import_url.py` for `import-url`. The app finds each feature module automatically and adds it to the menu.
 2. A feature page is at `/<slug>`.
 3. A feature keeps its data in its own file, `data/<slug>.json`. The library is in `data/library.json`. Only the core changes the library file.
 4. Each card names one test file in its "Tests" line. All tests pass before a card is complete. The harness finds the complete cards from these files, so give the test file the name that the card gives.
-5. Tests do not use the network. Tests use saved files in `tests/fixtures/`.
+5. Tests do not use the network. Tests use saved files in `tests/fixtures/`. Make the folder if it does not exist.
 6. Tests do not use a real AI agent. Tests use the fake agent, which gives a fixed reply.
 7. Pages escape all text from documents and from the AI before they show it.
 8. An error shows a message on the page. An error does not stop the app.
@@ -136,6 +136,7 @@ Acceptance:
 - The prompt has the question and the passages, numbered [1] to [5]. It tells the AI to use only these passages and to cite them by number.
 - `kit/core/agent.py` runs the agent command from `config.json` with the prompt. The time limit is 120 seconds.
 - The app runs the agent in an empty temporary folder, so that the agent does not work on the project files.
+- In the temporary folder, the agent command still finds the `kit` package. For example, the app sets `PYTHONPATH` to the project folder. The fake agent (`python -m kit.testing.fake_agent`) needs this.
 - The page shows the answer. Under the answer, it shows each cited passage with its citation from C04.
 - If the agent fails, or the time limit ends, the page shows an error message.
 - If the search finds no passages, the page shows "Nothing in your library matches this question". The app does not run the agent.
