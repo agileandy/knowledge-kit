@@ -19,6 +19,11 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]  # Put this on PYTHONPATH for
 WORK = ".harness"
 FAKE_CODER = ["{python}", "-m", "harness.fake_coder"]
 RETRY_MARK = "The tests failed"
+FAKE_REFUSED = (
+    "harness_command in config.json runs the fake coder. The fake coder writes only an empty test,\n"
+    "so each card would PASS with no feature code. Put your agent command in harness_command\n"
+    "(level 8, step 3), and commit it. The checks use --fake. Do not use it for real cards."
+)
 
 
 @dataclass
@@ -98,9 +103,14 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--parallel", type=int, default=1, help="the maximum number of agents at the same time")
     parser.add_argument("--retry", action="store_true", help="retry a failed card one time with the test output")
     parser.add_argument("--backlog", default="BACKLOG.md", help="the backlog file")
+    parser.add_argument("--fake", action="store_true", help="use the fake coder. Only for the checks.")
     args = parser.parse_args(argv)
 
     root = Path(git(Path.cwd(), "rev-parse", "--show-toplevel").stdout.strip() or ".")
+    command, _ = load_settings(root)
+    if not args.fake and any("harness.fake_coder" in word for word in command):
+        print(FAKE_REFUSED)
+        return 2
     # TODO (Silver): stop with exit code 2 if the working tree has changes that are not committed.
 
     cards = read_cards(root / args.backlog)

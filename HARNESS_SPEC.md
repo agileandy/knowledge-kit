@@ -74,6 +74,7 @@ python -m harness --cards C09,C10,C12 --parallel 3 --retry
 | `--parallel N` | The maximum number of agents at the same time. | 1 |
 | `--retry` | Retry a failed card one time, with the test output. | Off |
 | `--backlog` | The backlog file. | `BACKLOG.md` |
+| `--fake` | Use the fake coder. Only for the checks. Without it, the harness refuses the fake coder (exit code 2). | Off |
 
 The exit code is 0 if all cards pass. It is 1 if a card fails. It is 2 if the harness cannot start.
 
