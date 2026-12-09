@@ -5,4 +5,5 @@ data/
 backups/
 .DS_Store
 .harness/
+.worktrees/
 report-*.md

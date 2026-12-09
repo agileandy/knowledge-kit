@@ -136,7 +136,7 @@ Acceptance:
 - The prompt has the question and the passages, numbered [1] to [5]. It tells the AI to use only these passages and to cite them by number.
 - `kit/core/agent.py` runs the agent command from `config.json` with the prompt. The time limit is 120 seconds.
 - The app runs the agent in an empty temporary folder, so that the agent does not work on the project files.
-- In the temporary folder, the agent command still finds the `kit` package. For example, the app sets `PYTHONPATH` to the project folder. The fake agent (`python -m kit.testing.fake_agent`) needs this.
+- The empty folder has no project files, so `python -m kit.testing.fake_agent` cannot import `kit` there. Set the `PYTHONPATH` environment variable of the agent process to the project folder.
 - The page shows the answer. Under the answer, it shows each cited passage with its citation from C04.
 - If the agent fails, or the time limit ends, the page shows an error message.
 - If the search finds no passages, the page shows "Nothing in your library matches this question". The app does not run the agent.
