@@ -239,18 +239,8 @@ Out of the loop. You are now a dispatcher. The system needs operations, not only
      "Bash(git merge *)" "Bash(python* -m unittest*)"
     ```
 
-  - Its rule: "Do no card work. Do not change or judge code or tests. Run each command alone, with no loops or variables. Write no files outside the capstone folder."
-  - Its job: "A worker for each card from C41 to C50, 5 at a time at most. Make each workspace as at level 6. Tell each worker to read `WORKER_BRIEF.md`. Check each worker every 20 seconds. Answer the workers that wait. Test and integrate each card that passes. Stop and ask me if a card fails its tests 2 times, or if a question blocks a card."
-  - It starts, reads and answers each worker through herdr or tmux. The tmux lines:
-
-    ```bash
-    tmux new-window -c "$PWD" -n C41 'claude --permission-mode acceptEdits'
-    tmux list-windows -a -F '#{window_name}'
-    tmux capture-pane -p -t C41 -S -40
-    tmux send-keys -t C41 "Go on" Enter
-    ```
-
-  - With herdr, tell it "Run `herdr --skill`". A herdr agent name is lowercase, for example `c41`. `herdr agent start` needs an empty pane.
+  - Then tell it: "Read `ORCHESTRATOR_BRIEF.md` and do it. Use tmux." With herdr, say "Use herdr."
+  - [ORCHESTRATOR_BRIEF.md](ORCHESTRATOR_BRIEF.md) has its rule, its job, and the tmux and herdr lines that start, read and answer each worker.
 - **Try after:**
   1. **A coordinator that does no work.** Make an agent that can only start workers and read their results. It cannot edit code. Give it 5 cards. Each worker is short-lived: a new session, a written brief, a time limit, and a short result. At the time limit, the worker reports BLOCKED. In the author's 10-hour run, the coordinator used only 300,000 tokens, because the work stayed with the workers. Ask for the result and the evidence, not the working.
   2. **Observability.** For each agent, answer 4 questions without opening its pane: What is it doing? When did it last make progress? Does it need me? Did it pass? Keep a board with the columns queued, building, review, merged and blocked.
