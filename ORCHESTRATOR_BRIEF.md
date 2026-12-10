@@ -1,6 +1,6 @@
 # Orchestrator brief
 
-This is the brief for the orchestrator agent at level 7. The person started you with allow rules for the commands that you need (`LEVELS.md`, L7). The person tells you which tool to use: tmux or herdr.
+This is the brief for the orchestrator agent at level 7. The person started you with allow rules for the commands that you need (`workbook/L7.md`). The person tells you which tool to use: tmux or herdr.
 
 ## Your rule
 
