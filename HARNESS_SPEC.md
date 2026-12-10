@@ -69,7 +69,7 @@ python -m harness --cards C09,C10,C12 --parallel 3 --retry
 
 | Option | Meaning | Default |
 |---|---|---|
-| `--cards` | The card ids to do, separated by commas. | The next N ready cards |
+| `--cards` | The card ids to do, separated by commas. | The first N parallel-safe cards that are not complete. N comes from `--next`. |
 | `--next N` | If there is no `--cards`, the number of cards to select. | 5 |
 | `--parallel N` | The maximum number of agents at the same time. | 1 |
 | `--retry` | Retry a failed card one time, with the test output. | Off |

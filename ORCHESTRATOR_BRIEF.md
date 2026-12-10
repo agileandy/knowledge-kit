@@ -19,7 +19,7 @@ The example card is C41. Do the same for each card from C41 to C50.
 5. Check each worker every 20 seconds. If a worker waits for an answer, answer it.
 6. When a worker stops, read `.worktrees/C41/report-C41.md`.
 7. Run `cd .worktrees/C41` as its own command. Run the tests: `python -m unittest` or `python3 -m unittest`, the same command that the person uses. If `python` is not a command, use `python3`.
-8. If the tests pass, run `git add -A`, then `git commit -m "C41"`. Then run `cd <capstone>` and `git merge --no-edit C41`. Run the tests again.
+8. If the tests pass, run `git add -A`, then `git commit -m "C41"`. Then run `cd <capstone>` and `git merge --no-ff --no-edit C41`. Run the tests again.
 9. When a card is merged, start a worker for the next card.
 10. Stop and ask the person if a card fails its tests 2 times, or if a question blocks a card.
 11. When all cards are done, tell the person the state of each card.
