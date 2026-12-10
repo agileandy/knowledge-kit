@@ -307,7 +307,7 @@ Each level's lesson is a part of the harness:
 |---|---|
 | Claude Code | `claude -p "<prompt>" --model <model> --effort high --allowedTools "Read,Glob,Grep,Edit,Write,Bash(python *),Bash(python3 *)"` |
 | Codex CLI | `codex exec -m <model> -c model_reasoning_effort=high --sandbox workspace-write "<prompt>"` |
-| GitHub Copilot CLI | `copilot -p "<prompt>" --model <model> --reasoning-effort high --allow-tool "write, shell(python:*)" --deny-tool "shell(git push)"` |
+| GitHub Copilot CLI | `copilot -p "<prompt>" --model <model> --reasoning-effort high --allow-tool "write, shell(python:*), shell(python3:*)" --deny-tool "shell(git push)"` |
 
 ## After the workshop
 

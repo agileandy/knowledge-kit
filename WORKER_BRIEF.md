@@ -9,7 +9,7 @@ The person or the orchestrator makes your workspace before you start, with `git 
 3. Run each command alone. Do not join commands with `&&`, `;` or `|`.
 4. Edit files with your file tools, not with shell commands.
 5. Run no git command.
-6. Before you stop, run the tests in `.worktrees/C06`. Use the same command that the person uses: `python -m unittest` or `python3 -m unittest`. If `python` is not a command, use `python3`.
+6. Before you stop, run `cd .worktrees/C06` as its own command. Then run the tests: `python -m unittest` or `python3 -m unittest`, the same command that the person uses. If `python` is not a command, use `python3`.
 7. Write `report-C06.md` in `.worktrees/C06`. Write what you did, the test result and each question.
 
 For each question, choose a safe default, do the work, and record the choice in the report.
