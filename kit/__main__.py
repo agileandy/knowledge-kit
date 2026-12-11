@@ -9,6 +9,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from kit.app import App, Request
 from kit.config import load_config
+from kit.core import library
 
 MAX_FORM_BYTES = 5_000_000
 
@@ -53,6 +54,11 @@ def main(argv: list[str]) -> int:
 
     config = load_config(args.config)
     port = args.port or config.port
+    try:  # Card C04: a library from before citations is ingested again.
+        if library.ensure_citations(config.library_dir, config.data_dir):
+            print("The library had no citation fields. It was ingested again.")
+    except Exception as error:  # An error does not stop the app.
+        print(f"Cannot ingest the library again: {error}")
     try:
         server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(App(), config))
     except OSError as error:

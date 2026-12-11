@@ -32,7 +32,8 @@ def tokens(text: str) -> list[str]:
 def search(documents: list[dict], query: str, limit: int = MAX_RESULTS) -> list[dict]:
     """Return the passages that match the query best, highest score first.
 
-    Each result is {"doc_id", "title", "index", "passage", "score"}.
+    Each result is {"doc_id", "title", "index", "passage", "score", "section", "line"}.
+    "section" and "line" come from the C04 citations. Without citations, they are "" and None.
     A passage with a score of 0 is not in the results.
     """
     terms = set(tokens(query))
@@ -65,12 +66,16 @@ def search(documents: list[dict], query: str, limit: int = MAX_RESULTS) -> list[
                 norm = frequency + K1 * (1 - B + B * length / average_length)
                 score += idf[term] * frequency * (K1 + 1) / norm
         if score > 0:
+            citations = document.get("citations") or []
+            citation = citations[index] if index < len(citations) else {}
             results.append({
                 "doc_id": document["id"],
                 "title": document["title"],
                 "index": index,
                 "passage": passage,
                 "score": round(score, 4),
+                "section": citation.get("section", ""),
+                "line": citation.get("line"),
             })
 
     results.sort(key=lambda result: (-result["score"], result["title"].lower(), result["index"]))

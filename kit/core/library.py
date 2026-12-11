@@ -1,21 +1,20 @@
 """Card C02 ingest: the library of documents. See BACKLOG.md.
 
-The library is in data/library.json: {"documents": [{"id", "title", "path", "passages"}, ...]}.
+The library is in data/library.json: {"documents": [{"id", "title", "path", "passages", "citations"}, ...]}.
+"citations" (card C04) has one {"doc_id", "section", "line"} for each passage, in the same order.
 Only this module changes the library file.
 """
 
 from __future__ import annotations
 
 import hashlib
-import re
 from pathlib import Path
 
 from kit.core import store
-from kit.core.passages import split_passages
+from kit.core.passages import HEADING, passage_citations, split_passages
 
 NAME = "library"
 EXTENSIONS = {".md", ".txt"}
-HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$")
 
 
 def _load(data_dir) -> dict:
@@ -76,11 +75,13 @@ def read_document(path: Path, library_dir: Path) -> dict:
     """Make a document from one file."""
     text = path.read_text(encoding="utf-8", errors="replace")
     relative = path.relative_to(library_dir).as_posix()
+    doc_id = document_id(relative)
     return {
-        "id": document_id(relative),
+        "id": doc_id,
         "title": title_of(text, path),
         "path": relative,
         "passages": split_passages(text),
+        "citations": [{"doc_id": doc_id, **citation} for citation in passage_citations(text)],
     }
 
 
@@ -98,3 +99,11 @@ def ingest(library_dir, data_dir) -> int:
     documents = [read_document(path, library_dir) for path in find_files(library_dir)]
     add_many(data_dir, documents)
     return len(documents)
+
+
+def ensure_citations(library_dir, data_dir) -> bool:
+    """Card C04: if a document has no citation fields, ingest the library again. Return True if it did."""
+    if all("citations" in doc for doc in list_all(data_dir)):
+        return False
+    ingest(library_dir, data_dir)
+    return True

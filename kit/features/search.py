@@ -16,10 +16,20 @@ def form(query: str) -> str:
     )
 
 
+def citation_text(result: dict) -> str:
+    """Card C04: "Title > Section, line N". Leave out the parts that the result does not have."""
+    text = result["title"]
+    if result.get("section"):
+        text += f' > {result["section"]}'
+    if result.get("line") is not None:
+        text += f', line {result["line"]}'
+    return text
+
+
 def result_html(result: dict) -> str:
     return (
         '<div class="card">'
-        f'<strong>{html.escape(result["title"])}</strong> '
+        f'<strong>{html.escape(citation_text(result))}</strong> '
         f'<span class="cite">Score {result["score"]:.2f}</span>'
         f'<p>{html.escape(result["passage"])}</p></div>'
     )
