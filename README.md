@@ -62,12 +62,13 @@ The default command is the fake agent, `kit/testing/fake_agent.py`. It gives a f
 
 ## Checkpoints
 
-The `checkpoints` branch has a tag for the state after each level: `after-L1` to `after-L6`, and `after-L8`. Level 7 has no checkpoint. Its cards are small, and the level 8 harness can do the cards that are left. If you fall behind, start the next level from a checkpoint.
+A checkpoint is a branch with a complete solution for each level: `solution/L1` to `solution/L8`. If you fall behind, start the next level from a checkpoint. Your own work stays on your old branch. More detail is in [workbook/start.md](workbook/start.md#checkpoints).
 
 Caution: Commit your work before you change to a checkpoint.
 
 ```bash
-git switch -c from-L3 after-L3
+git fetch origin
+git switch -c from-L3 origin/solution/L3
 git restore --source origin/main LEVELS.md workbook
 ```
 
@@ -91,9 +92,9 @@ python -m harness --cards C22,C23,C24,C25 --parallel 3  # Silver
 python -m harness --cards C26 --retry                   # Gold
 ```
 
-The harness does each card that you name, also a card that is complete. So the 3 lines do not share a card. `--next N` does the first N parallel-safe cards that are not complete, in the order of the backlog. It needs Silver. From the `after-L8` checkpoint, it selects C09 to C18 first.
+The harness does each card that you name, also a card that is complete. So the 3 lines do not share a card. `--next N` does the first N parallel-safe cards that are not complete, in the order of the backlog. It needs Silver. From the `solution/L8` checkpoint, it selects C33, C34 and C35 first.
 
-The checkpoint `after-L8` has one possible answer.
+The checkpoint `solution/L8` has one possible answer.
 
 ## Privacy
 
