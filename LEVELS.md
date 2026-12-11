@@ -10,7 +10,7 @@ This workbook is the handout for the workshop. Each level has its own page. Use 
 
 The levels come from Steve Yegge's eight stages in "Welcome to Gas Town" (January 2026). The signals, the problems and the exercises are this workshop's additions.
 
-Go up one level, not seven. If you skip a level, you automate a process that does not work.
+Go up one level, not seven. If you skip a level, you automate a process that does not work. You cannot scale what you cannot optimise.
 
 ## Contents
 
