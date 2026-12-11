@@ -22,6 +22,10 @@ The goal is the next rung, not rung 5. Rungs 1 to 3 keep a person in the loop. F
 
 If code is cheap, what is your team's new constraint?
 
+## Go further
+
+The [advanced backlog](ADVANCED_BACKLOG.md) has 15 more cards: real embeddings, a small local model, an agent that uses tools, and a concept graph in memory. These cards are not part of the workshop build. Use your harness on them: `python -m harness --backlog workbook/ADVANCED_BACKLOG.md`.
+
 ## Clean up the capstone
 
 Remove each workspace and its branch. Do this for each card from level 6 and level 7.
