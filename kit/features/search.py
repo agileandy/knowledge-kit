@@ -2,7 +2,7 @@
 
 from kit import html
 from kit.core import library
-from kit.core.search import search
+from kit.core.search import citation_text, search
 
 TITLE = "Search"
 ORDER = 20
@@ -14,16 +14,6 @@ def form(query: str) -> str:
         f'<input type="text" name="q" value="{html.escape(query)}" placeholder="Search your library" autofocus> '
         '<button type="submit">Search</button></form>'
     )
-
-
-def citation_text(result: dict) -> str:
-    """Card C04: "Title > Section, line N". Leave out the parts that the result does not have."""
-    text = result["title"]
-    if result.get("section"):
-        text += f' > {result["section"]}'
-    if result.get("line") is not None:
-        text += f', line {result["line"]}'
-    return text
 
 
 def result_html(result: dict) -> str:

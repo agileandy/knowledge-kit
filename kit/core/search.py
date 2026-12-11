@@ -29,6 +29,16 @@ def tokens(text: str) -> list[str]:
     return [word for word in WORD.findall(text.lower()) if word not in STOP_WORDS]
 
 
+def citation_text(result: dict) -> str:
+    """Card C04: "Title > Section, line N". Leave out the parts that the result does not have."""
+    text = result["title"]
+    if result.get("section"):
+        text += f' > {result["section"]}'
+    if result.get("line") is not None:
+        text += f', line {result["line"]}'
+    return text
+
+
 def search(documents: list[dict], query: str, limit: int = MAX_RESULTS) -> list[dict]:
     """Return the passages that match the query best, highest score first.
 

@@ -1,5 +1,5 @@
 {
-  "agent_command": ["{python}", "-m", "kit.testing.fake_agent"],
+  "agent_command": ["claude", "-p", "{prompt}", "--setting-sources", "project,local", "--model", "sonnet", "--disallowedTools", "Bash(git push:*)"],
   "agent_timeout": 120,
   "harness_command": ["{python}", "-m", "harness.fake_coder"],
   "harness_timeout": 900,
