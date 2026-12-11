@@ -15,7 +15,7 @@ The example card is C41. Do the same for each card from C41 to C50.
 1. Run `pwd` one time. This is the capstone folder. In the commands below, use its full path in place of `<capstone>`.
 2. Make the workspace of the card: `git worktree add .worktrees/C41 -b C41`.
 3. Start a worker for the card, with the lines for your tool below. Run 5 workers at a time at most.
-4. Tell the worker: "Read `workbook/WORKER_BRIEF.md` and do card C41."
+4. Read the worker window until it shows its input box. Then tell the worker: "Read `workbook/WORKER_BRIEF.md` and do card C41."
 5. Check each worker every 20 seconds. If a worker waits for an answer, answer it.
 6. When a worker stops, read `.worktrees/C41/report-C41.md`.
 7. Run `cd .worktrees/C41` as its own command. Run the tests: `python -m unittest` or `python3 -m unittest`, the same command that the person uses. If `python` is not a command, use `python3`.
