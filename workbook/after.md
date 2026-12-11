@@ -28,12 +28,20 @@ The [advanced backlog](ADVANCED_BACKLOG.md) has 15 more cards: real embeddings, 
 
 ## Clean up the capstone
 
-Remove each workspace and its branch. Do this for each card from level 6 and level 7.
+Remove each workspace and its branch. Do this for each card from level 6 and level 7. For one card:
 
 ```bash
 git worktree remove .worktrees/C06
 git branch -d C06
 ```
+
+For all the cards at once, on macOS, Linux or WSL:
+
+```bash
+for w in .worktrees/*; do git worktree remove "$w" && git branch -d "${w#.worktrees/}"; done
+```
+
+`git branch -d` refuses a branch that is not merged. This is a safety check. Merge the card, or leave it.
 
 ---
 
