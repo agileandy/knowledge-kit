@@ -73,6 +73,12 @@ For example, to start level 4 from the state after level 3:
 git switch -c from-L3 after-L3
 ```
 
+The checkpoints do not have this workbook. Get it back at once:
+
+```bash
+git restore --source origin/main LEVELS.md workbook
+```
+
 The checkpoints show one possible answer for each card. Your answer can be different.
 
 ---

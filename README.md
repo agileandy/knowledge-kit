@@ -43,7 +43,7 @@ The default command is the fake agent, `kit/testing/fake_agent.py`. It gives a f
 
 ## The levels
 
-[LEVELS.md](LEVELS.md) is the workshop handout. It is the contents page of the workbook, with one page for each level in [workbook/](workbook/). Before the workshop, install [the tools](workbook/tools.md). Each level page gives the steps and the commands for the workshop, the signal that you are ready for the next level, and exercises to try after the workshop.
+[LEVELS.md](LEVELS.md) is the workshop handout. It is the contents page of the workbook, with one page for each level in [workbook/](workbook/). Before the workshop, install [the tools](workbook/tools.md). Each level page gives the steps and the commands for the workshop, the signal that you are ready for the next level, and exercises to try after the workshop. Read it in the Markdown preview of your IDE, so that the links between the pages work. In VS Code, press `Cmd+Shift+V` on macOS, or `Ctrl+Shift+V` on Windows and Linux.
 
 ## The backlog
 
@@ -68,13 +68,14 @@ Caution: Commit your work before you change to a checkpoint.
 
 ```bash
 git switch -c from-L3 after-L3
+git restore --source origin/main LEVELS.md workbook
 ```
 
 The checkpoints show one possible answer for each card. Your answer can be different.
 
 ## Level 8: the harness
 
-At level 8, your agent completes the harness in `harness/`. The harness gives backlog cards to headless agents, keeps only the results that pass the tests, and reports. Read [HARNESS_SPEC.md](HARNESS_SPEC.md) first.
+At level 8, your agent completes the harness in `harness/`. The harness gives backlog cards to headless agents, keeps only the results that pass the tests, and reports. Read [workbook/HARNESS_SPEC.md](workbook/HARNESS_SPEC.md) first.
 
 Check the harness one tier at a time (Bronze, Silver, Gold):
 
