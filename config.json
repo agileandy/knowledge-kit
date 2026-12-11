@@ -1,5 +1,5 @@
 {
-  "agent_command": ["claude", "-p", "{prompt}", "--setting-sources", "project,local", "--model", "sonnet", "--disallowedTools", "Bash(git push:*)"],
+  "agent_command": ["claude", "-p", "{prompt}"],
   "agent_timeout": 120,
   "harness_command": ["claude", "-p", "{prompt}", "--model", "sonnet", "--effort", "high",
                       "--allowedTools", "Read,Glob,Grep,Edit,Write,Bash(python *),Bash(python3 *)",
