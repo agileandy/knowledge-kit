@@ -65,21 +65,27 @@ Git is the undo. If an agent makes a bad change, you go back to your last commit
 
 ## Checkpoints
 
-If you fall behind, start the next level from a checkpoint. A checkpoint is a tag with the state after each level: `after-L1` to `after-L6`, and `after-L8`. Level 7 has no checkpoint.
+If a level takes too long, do not stop. Start the next level from a checkpoint. A checkpoint is a branch with a complete solution for each level: `solution/L1` to `solution/L8`. The aim of the workshop is to feel each stage of the factory, not to finish each card yourself.
 
 > **Caution:** commit your work before you change to a checkpoint.
 
-For example, to start level 4 from the state after level 3:
+For example, to start level 4 from a complete level 3:
 
 ```bash
-git switch -c from-L3 after-L3
-```
-
-The checkpoints do not have this workbook. Get it back at once:
-
-```bash
+git fetch origin
+git switch -c from-L3 origin/solution/L3
 git restore --source origin/main LEVELS.md workbook
 ```
+
+Each command has a job:
+
+1. `git fetch` gets the newest checkpoints.
+2. `git switch -c` makes a new branch from the checkpoint. Your own work stays on your old branch. Get it back with `git switch <your branch>`.
+3. `git restore` gets the newest workbook.
+
+Then stop the app and start it again. Git does not track `data/`, so your documents stay. If the app shows no documents, click the "Ingest" button on the home page.
+
+From `solution/L5`, the checkpoints use Claude Code in `config.json`. If you use another agent, do step 6 of [level 5](L5.md#in-the-workshop) again.
 
 The checkpoints show one possible answer for each card. Your answer can be different.
 
