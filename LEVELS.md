@@ -1,5 +1,11 @@
 # The 8 levels: workbook
 
+> **Read this workbook in the preview of your IDE.** The preview shows the tables and the code blocks clearly. The links between the pages work in the preview.
+>
+> - **VS Code or Cursor:** open `LEVELS.md`. Press `Cmd+Shift+V` on macOS, or `Ctrl+Shift+V` on Windows and Linux. Select a link to go to that page.
+> - **A JetBrains IDE:** open `LEVELS.md`. Select the "Preview" icon at the top right of the editor.
+> - **No IDE:** read the workbook on GitHub: <https://github.com/agileandy/knowledge-kit/blob/main/LEVELS.md>
+
 This workbook is the handout for the workshop. Each level has its own page. Use the page during the workshop for the steps and the commands. Use it after the workshop for the exercises.
 
 The levels come from Steve Yegge's eight stages in "Welcome to Gas Town" (January 2026). The signals, the problems and the exercises are this workshop's additions.

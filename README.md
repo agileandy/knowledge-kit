@@ -43,7 +43,7 @@ The default command is the fake agent, `kit/testing/fake_agent.py`. It gives a f
 
 ## The levels
 
-[LEVELS.md](LEVELS.md) is the workshop handout. It is the contents page of the workbook, with one page for each level in [workbook/](workbook/). Before the workshop, install [the tools](workbook/tools.md). Each level page gives the steps and the commands for the workshop, the signal that you are ready for the next level, and exercises to try after the workshop.
+[LEVELS.md](LEVELS.md) is the workshop handout. It is the contents page of the workbook, with one page for each level in [workbook/](workbook/). Before the workshop, install [the tools](workbook/tools.md). Each level page gives the steps and the commands for the workshop, the signal that you are ready for the next level, and exercises to try after the workshop. Read it in the Markdown preview of your IDE, so that the links between the pages work. In VS Code, press `Cmd+Shift+V` on macOS, or `Ctrl+Shift+V` on Windows and Linux.
 
 ## The backlog
 
