@@ -1,0 +1,7 @@
+[
+  {"name": "  Fake Agent ", "description": "A test agent that gives a fixed reply."},
+  {"name": "Passage", "description": "A short part of a document."},
+  {"name": "Citation", "description": "Shows where a passage comes from."},
+  {"name": "fake agent", "description": "The same concept again, with a different case."},
+  {"name": "<Escape>", "description": "Escape the text <before> the page shows it."}
+]
