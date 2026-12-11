@@ -36,6 +36,7 @@ Go up one level, not seven. If you skip a level, you automate a process that doe
 **After the workshop**
 
 - [Three things to start tomorrow](workbook/after.md), and questions for a team lead.
+- [The advanced backlog](workbook/ADVANCED_BACKLOG.md): 15 more cards, for example real embeddings, a local model and a concept graph. These cards are not part of the workshop build.
 
 ## How to read a level page
 
