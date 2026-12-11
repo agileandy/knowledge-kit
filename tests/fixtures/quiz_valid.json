@@ -1,0 +1,5 @@
+[
+  {"question": "What does the kit keep in data/library.json?", "answer": "The library of documents."},
+  {"question": "Which agent do the tests use?", "answer": "The fake agent."},
+  {"question": "What must a page do with text from the AI?", "answer": "Escape it <before> it shows it."}
+]
