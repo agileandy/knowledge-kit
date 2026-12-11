@@ -46,6 +46,8 @@ git add -A
 git commit -m "C01"
 ```
 
+If git says "nothing to commit", your work is already committed. Go on.
+
 Git is the undo. If an agent makes a bad change, you go back to your last commit.
 
 ## If a command does not work
