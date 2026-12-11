@@ -68,13 +68,14 @@ Caution: Commit your work before you change to a checkpoint.
 
 ```bash
 git switch -c from-L3 after-L3
+git restore --source origin/main LEVELS.md workbook
 ```
 
 The checkpoints show one possible answer for each card. Your answer can be different.
 
 ## Level 8: the harness
 
-At level 8, your agent completes the harness in `harness/`. The harness gives backlog cards to headless agents, keeps only the results that pass the tests, and reports. Read [HARNESS_SPEC.md](HARNESS_SPEC.md) first.
+At level 8, your agent completes the harness in `harness/`. The harness gives backlog cards to headless agents, keeps only the results that pass the tests, and reports. Read [workbook/HARNESS_SPEC.md](workbook/HARNESS_SPEC.md) first.
 
 Check the harness one tier at a time (Bronze, Silver, Gold):
 

@@ -1,6 +1,6 @@
 """The level 8 harness: python -m harness --cards C09,C10 --parallel 3 --retry
 
-SKELETON. Give HARNESS_SPEC.md and this file to your agent, and let it complete each TODO.
+SKELETON. Give workbook/HARNESS_SPEC.md and this file to your agent, and let it complete each TODO.
 Check each tier: python -m unittest discover -s harness/checks -p "check_*.py" -t . -k Bronze
 """
 
@@ -52,7 +52,7 @@ def select(cards: list[Card], root: Path, ids: list[str], next_n: int) -> list[C
 
 
 def build_prompt(card: Card, conventions: str, failure: str | None = None) -> str:
-    """TODO (Bronze): the prompt in HARNESS_SPEC.md. TODO (Gold): add RETRY_MARK and the failure output."""
+    """TODO (Bronze): the prompt in workbook/HARNESS_SPEC.md. TODO (Gold): add RETRY_MARK and the failure output."""
     raise NotImplementedError
 
 

@@ -1,4 +1,4 @@
-"""Checks for the level 8 harness. See HARNESS_SPEC.md.
+"""Checks for the level 8 harness. See workbook/HARNESS_SPEC.md.
 
 Run the checks for one tier:
   python -m unittest discover -s harness/checks -p "check_*.py" -t . -k Bronze
