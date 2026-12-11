@@ -6,5 +6,5 @@
   "harness_timeout": 900,
   "data_dir": "data",
   "library_dir": "library",
-  "port": 13118
+  "port": 8000
 }
