@@ -1,0 +1,4 @@
+Here are three questions about the document:
+1. What does the kit keep in data/library.json?
+2. Which agent do the tests use?
+3. What must a page do with text from the AI?
