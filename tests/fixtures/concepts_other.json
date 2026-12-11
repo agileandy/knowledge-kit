@@ -1,0 +1,5 @@
+[
+  {"name": "Passage", "description": "A part of a document."},
+  {"name": "Search", "description": "Finds the passages that match a query."},
+  {"name": "Library", "description": "The set of user documents."}
+]

@@ -1,0 +1,1 @@
+Here are the concepts: fake agent, passage, citation. Sorry, I did not use JSON.
