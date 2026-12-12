@@ -45,6 +45,16 @@ The default command is the fake agent, `kit/testing/fake_agent.py`. It gives a f
 
 [LEVELS.md](LEVELS.md) is the workshop handout. It is the contents page of the workbook, with one page for each level in [workbook/](workbook/). Before the workshop, install [the tools](workbook/tools.md). Each level page gives the steps and the commands for the workshop, the signal that you are ready for the next level, and exercises to try after the workshop. Read it in the Markdown preview of your IDE, so that the links between the pages work. In VS Code, press `Cmd+Shift+V` on macOS, or `Ctrl+Shift+V` on Windows and Linux.
 
+## The slides
+
+The workshop slides are now in [slides/](slides/). They are HTML pages, with no install.
+
+1. Open `slides/index.html` in Chrome or Safari.
+2. Click the slide once.
+3. Press the Right arrow or PageDown for the next slide, and the Left arrow or PageUp for the previous slide.
+
+A USB clicker also works. Press `N` to show or hide the speaker notes. If the clicker does not move the slides, open `slides/keytest.html` and press the clicker buttons. The page shows the keys that the clicker sends.
+
 ## The backlog
 
 [BACKLOG.md](BACKLOG.md) has 50 cards. Each card has a size, a "Parallel safe" flag, a level and the cards that it needs. Read the conventions at the top of the backlog before you start a card. The Help page in the app tells you how to add a feature.
@@ -59,6 +69,7 @@ The default command is the fake agent, `kit/testing/fake_agent.py`. It gives a f
 | `library/` | Your documents. `library/workshop/` has 20 sample documents about the workshop. |
 | `data/` | The app data. Git does not track this folder. |
 | `tests/` | One test file for each card |
+| `slides/` | The workshop slides |
 
 ## Checkpoints
 
