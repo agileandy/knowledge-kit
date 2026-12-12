@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Level 8: Build your harness</title>
+  <link rel="stylesheet" href="deck.css">
+  <link rel="stylesheet" href="intro.css">
+</head>
+<body>
+<main class="slide">
+  <header>
+    <p class="kicker">Level 8 of 8 <span class="group orch">Orchestrator</span><span class="loop out">Out of the loop</span></p>
+    <h1><span class="num">8</span>Build your harness</h1>
+    <p class="lead"><span class="doit">Complete the harness. Run it on 8 cards. Do nothing by hand <span class="min">22 min</span></span></p>
+  </header>
+
+  <section class="split wide-left">
+    <div class="card todo">
+      <h3>Do this</h3>
+      <ol>
+        <li>Commit your work. Get your agent to complete the harness from <code>workbook/HARNESS_SPEC.md</code>.</li>
+        <li>Run the checks for your tier. They use a fake agent, at no cost.
+          <pre><code>python -m unittest discover -s harness/checks -p "check_*.py" -t . -k Bronze</code></pre></li>
+        <li>Put your headless agent command in <code>harness_command</code> in <code>config.json</code>:
+          <pre><code>["claude", "-p", "{prompt}", "--model", "sonnet", "--effort", "high",
+ "--allowedTools", "Read,Glob,Grep,Edit,Write,Bash(python *),Bash(python3 *)"]</code></pre></li>
+        <li>Commit again. Run one line for each tier that you complete. It prints one line when each card ends, then a table. Bronze takes about 4 minutes.
+          <pre><code>python -m harness --cards C19,C20,C21                 # Bronze
+python -m harness --cards C22,C23,C24,C25 --parallel 3  # Silver
+python -m harness --cards C26 --retry                 # Gold</code></pre></li>
+      </ol>
+      <p class="result">Done when: the report shows PASS, and you did no manual action while it ran.</p>
+    </div>
+
+    <div class="col">
+      <div class="card"><h3>Tiers. Complete one, then go to the next</h3>
+        <ul class="tiers">
+          <li><b>Bronze</b><span>Does the cards in sequence. Integrates the cards that pass. Reports pass or fail.</span></li>
+          <li><b>Silver</b><span>Does the cards in parallel. Waits for needs. Refuses a dirty working tree. Cancels a merge that conflicts.</span></li>
+          <li><b>Gold</b><span>Retries a failed card one time, with the test output. Then does card C26, concepts.</span></li>
+        </ul>
+      </div>
+      <div class="card concern"><h3>Caution</h3>The harness agent edits files with no approvals. Allow only the file tools, <code>python</code> and <code>python3</code>, as in step 3. Do not allow all commands.</div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="credit">Behind? Commit your work. Then run <code>git switch -c from-L8 origin/solution/L8</code> and <code>python -m harness --next 3 --parallel 3</code>. This checkpoint has a complete harness.</p>
+  </footer>
+
+  <aside class="notes">
+    <p>11:33 to 11:58. Practice 22 minutes, conclusion 3 minutes.</p>
+    <p>The tiers let each person complete one. A person with no Bronze harness uses the <code>solution/L8</code> checkpoint and runs <code>--next 3</code>, so that each person runs a harness on real cards. From <code>solution/L8</code>, <code>--next 3</code> selects C33, C34 and C35.</p>
+    <p>The harness does not start if the working tree has changes that are not committed. The exit code is then 2.</p>
+    <p>In Claude Code, <code>--allowedTools</code> takes all the words that follow it. Keep <code>{prompt}</code> before the tool flags, as in step 3. A prompt after the flags becomes a tool name.</p>
+    <p>Each tier has its own cards: C19 to C21, then C22 to C25, then C26. Do not use <code>--next</code> here. It selects the first parallel-safe cards that are not complete, so from a level 7 tree it selects cards from C09 to C18 that are not complete. A named card runs again, also when it is complete, so the 3 lines do not share a card.</p>
+    <p>Usage limits: a maximum of 3 agents at the same time for each person.</p>
+    <p>Conclusion: one person runs their harness on the projector. The room compares the result with the jobs that they did by hand at levels 6 and 7. Which jobs did the harness remove?</p>
+    <p>Show the table in <code>workbook/L8.md</code> that maps each level's lesson to a part of the harness. Each row is a job that the room did by hand.</p>
+    <p>Ask: "Which level 7 chore would you give to code tomorrow?" Then: "If code is cheap, what is your team's new constraint?"</p>
+    <p>Close the level with: "The bottleneck did not go away. It moved to clear goals going in, and checked results coming out."</p>
+  </aside>
+</main>
+<script src="deck.js"></script>
+</body>
+</html>

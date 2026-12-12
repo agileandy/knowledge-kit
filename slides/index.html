@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A 2-Hour Speedrun of Yegge's 8 Levels</title>
+  <link rel="stylesheet" href="deck.css">
+  <link rel="stylesheet" href="intro.css">
+</head>
+<body>
+<main class="intro">
+  <p class="kicker event">AI Disrupt Summit 2026 &middot; Perth AI</p>
+  <h1>A 2-Hour Speedrun of Yegge's 8 Levels of Agentic Coding</h1>
+  <p class="lead">Build one app at each level. Then build the harness that builds it for you.</p>
+
+  <!-- The race: a person runs levels 1 to 5 and turns into a robot one part at a time.
+       Each part has a human form (class h) and a robot form (class r) on the same skeleton:
+       shoulder 22,15 and hip 19,29. The on/off classes and their times are in intro.css. -->
+  <div class="race" aria-hidden="true">
+    <div class="race-lane">
+      <div class="runner">
+        <svg viewBox="0 0 40 50">
+          <!-- Speed lines, after the boundary -->
+          <g class="r on6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.45">
+            <line x1="-12" y1="22" x2="4" y2="22"/>
+            <line x1="-16" y1="28" x2="3" y2="28"/>
+            <line x1="-10" y1="34" x2="4" y2="34"/>
+          </g>
+
+          <!-- Back arm and back leg -->
+          <g class="back">
+            <g class="limb arm b">
+              <polyline class="h off3" points="22,15 19,22 24,27" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <g class="r on3" fill="currentColor"><polyline points="22,15 19,22 24,27" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linejoin="round"/><circle cx="19" cy="22" r="2.4"/><circle cx="24" cy="27" r="2"/></g>
+            </g>
+            <g class="limb leg b">
+              <polyline class="h off4" points="19,29 23,38 19,47" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <g class="r on4" fill="currentColor"><polyline points="19,29 23,38 19,47" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="23" cy="38" r="2.7"/><rect x="16" y="46" width="8.5" height="3" rx="1"/></g>
+            </g>
+          </g>
+
+          <!-- Body -->
+          <line class="h off5" x1="22" y1="14" x2="19" y2="29" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
+          <g class="r on5" fill="currentColor">
+            <polygon points="18,12.5 27,13 23.5,30.5 14.5,30" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </g>
+          <circle class="on6" cx="21.5" cy="19.5" r="2.2" fill="#fff"/>
+
+          <!-- Front leg and front arm -->
+          <g class="limb leg a">
+            <polyline class="h off4" points="19,29 23,38 19,47" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <g class="r on4" fill="currentColor"><polyline points="19,29 23,38 19,47" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="23" cy="38" r="2.7"/><rect x="16" y="46" width="8.5" height="3" rx="1"/></g>
+          </g>
+          <g class="limb arm a">
+            <polyline class="h off3" points="22,15 19,22 24,27" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <g class="r on3" fill="currentColor"><polyline points="22,15 19,22 24,27" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linejoin="round"/><circle cx="19" cy="22" r="2.4"/><circle cx="24" cy="27" r="2"/></g>
+          </g>
+
+          <!-- Head, then the visor on top -->
+          <circle class="h off5" cx="24" cy="7" r="5" fill="currentColor"/>
+          <g class="r on5" fill="currentColor">
+            <line x1="23" y1="2" x2="22" y2="-3" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="18.5" y="1.5" width="11.5" height="10.5" rx="2.5"/>
+            <circle cx="22" cy="-3.6" r="1.8" fill="var(--trust)"/>
+          </g>
+          <g class="on2">
+            <rect x="24.5" y="4.6" width="7" height="3.3" rx="1.6" fill="#0f172a"/>
+            <rect class="eye" x="27" y="5.6" width="3.6" height="1.3" rx="0.6" fill="#7dd3fc"/>
+          </g>
+        </svg>
+        <span class="spark"></span>
+      </div>
+    </div>
+    <div class="race-track">
+      <span class="ide">1</span><span class="ide">2</span><span class="ide">3</span><span class="ide">4</span>
+      <span class="cli">5</span><span class="cli">6</span><span class="orch">7</span><span class="orch">8</span>
+    </div>
+  </div>
+
+  <div class="title-host">
+    <div class="hosts">
+      <div class="host">
+        <p class="host-name">Andy Spamer</p>
+        <img class="host-logo" src="logos/agile-dimensions.png" alt="Agile Dimensions">
+      </div>
+      <div class="host">
+        <p class="host-name"><span class="cohost">with Will Webster</span></p>
+        <!-- The Cohezion website has only a white logo. The filter in intro.css makes it dark. -->
+        <img class="host-logo on-light" src="logos/cohezion-white.png" alt="Cohezion">
+      </div>
+    </div>
+  </div>
+
+  <div class="promise">
+    <div class="card"><h3>You do</h3>8 levels, on your own laptop, with your own AI.</div>
+    <div class="card"><h3>You build</h3>A knowledge tool for your own notes, and a harness that runs agents for you.</div>
+    <div class="card"><h3>You keep</h3>The app, the harness, and a handout with exercises for each level.</div>
+  </div>
+
+  <p class="credit">github.com/agileandy/knowledge-kit</p>
+
+  <aside class="notes">
+    <p>Leave this slide up while people come in. At the door, each person puts a dot on the levels poster.</p>
+    <p>Do not read this slide. Say only: "This is not a talk. You will build for 2 hours. After 10 minutes, each slide is only a guide for one level."</p>
+    <p>Introduce Will as the roaming helper. If your setup fails, put a hand up and Will comes to you.</p>
+  </aside>
+</main>
+<script src="deck.js"></script>
+</body>
+</html>

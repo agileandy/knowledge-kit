@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Level 3: Agent in the IDE, rules approve</title>
+  <link rel="stylesheet" href="deck.css">
+  <link rel="stylesheet" href="intro.css">
+</head>
+<body>
+<main class="slide">
+  <header>
+    <p class="kicker">Level 3 of 8 <span class="group ide">IDE</span><span class="loop in">In the loop</span></p>
+    <h1><span class="num">3</span>Agent in the IDE, rules approve</h1>
+    <p class="lead">A rule that never gets tired replaces a tired human click.</p>
+    <p class="lead"><span class="doit">Replace the approvals with rules. Prove one rule. Build card C03 <span class="min">4 min</span></span></p>
+  </header>
+
+  <section class="split">
+    <div class="card todo">
+      <h3>Do this</h3>
+      <ol>
+        <li>Commit your work.</li>
+        <li>Get the agent to configure its own rules: allow file edits in this folder, <code>python -m unittest</code> and <code>python3 -m unittest</code>, deny <code>git push</code>.</li>
+        <li>Prove the deny rule. Ask the agent to push. The tool refuses, with no prompt to you. A refusal from the agent is not proof.</li>
+        <li>Build card C03 with the rules. Approve any other safe command once. The goal is fewer approvals, not zero.</li>
+        <li>Stop the app and start it again. Search for a word.</li>
+      </ol>
+      <p class="result">Done when: the tests pass, and the Search page shows results for a query.</p>
+    </div>
+
+    <div class="col">
+      <div class="card"><span class="big-num">C03</span><h3>Search</h3>A user types a query and sees the passages that match it best, in order.</div>
+      <div class="card concern"><h3>Caution</h3>
+        <ul>
+          <li>Your tool asks you to approve the rules file. This is correct. Read the rules, then approve.</li>
+          <li>Remove the approvals only for the capstone folder.</li>
+          <li>If your tool has no deny rules, do steps 1, 4 and 5 only.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="credit">Level 2 not complete? Commit your work. Then run <code>git switch -c from-L2 origin/solution/L2</code>.</p>
+  </footer>
+
+  <aside class="notes">
+    <p>10:27 to 10:33. Concept 1 minute, practice 4 minutes, conclusion 1 minute. This is 5 steps in 4 minutes, so start the practice on time.</p>
+    <p>These rules also serve levels 6 and 7. There, each agent starts in the capstone folder and works in <code>.worktrees/&lt;card&gt;</code>, so the rules apply with no commit.</p>
+    <p>Concept: allow the safe commands. Deny the dangerous commands. A hook is code that checks each command before it runs.</p>
+    <p>Show, 30 seconds: your own hooks deny force-push, <code>--no-verify</code> and <code>git reset --hard</code>. Tell the story of one real command that a hook blocked.</p>
+    <p>Conclusion: "What is the worst command an agent could run on your laptop? Does your configuration block it?" Then: "Who has branch protection on main?"</p>
+    <p>Say the signal: "Move up when you trust the guardrails. You watch the result more than the agent."</p>
+    <p>Each tool configures deny rules in a different way. The agent configures its own rules, so you do not need to know each tool.</p>
+  </aside>
+</main>
+<script src="deck.js"></script>
+</body>
+</html>

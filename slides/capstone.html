@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What you build</title>
+  <link rel="stylesheet" href="deck.css">
+  <link rel="stylesheet" href="intro.css">
+</head>
+<body>
+<main class="slide">
+  <header>
+    <p class="kicker">The capstone</p>
+    <h1>What you build: Knowledge Kit</h1>
+    <p class="lead">A RAG tool for your own notes. A local web app in Python, with no packages to install.</p>
+  </header>
+
+  <section>
+    <h2>How it answers a question</h2>
+    <div class="pipeline">
+      <div class="card"><h3>Ingest</h3>Your notes go into a library, split into passages.</div>
+      <div class="card"><h3>Search</h3>The app finds the passages that match the question.</div>
+      <div class="card"><h3>Cite</h3>Each passage knows its document, section and line.</div>
+      <div class="card"><h3>Ask</h3>Your own agent writes an answer that cites the passages.</div>
+    </div>
+
+    <h2 style="margin-top:1.3rem">How you build it</h2>
+    <div class="three">
+      <div class="card"><span class="big-num">50</span><h3>Cards in the backlog</h3>Each card has an outcome and acceptance criteria. It names a test file, and the agent writes it. Too many to build by hand. That is the point.</div>
+      <div class="card"><span class="big-num">8</span><h3>Cards by you, levels 1 to 6</h3>One card at each level, then 3 cards in parallel at level 6. The browser shows the new feature after each level.</div>
+      <div class="card"><span class="big-num">8+</span><h3>Cards by your harness, level 8</h3>Your harness gives cards to agents, keeps the work that passes the tests, and reports.</div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="credit">If you fall behind, start the next level from a checkpoint: <code>solution/L1</code> to <code>solution/L8</code>. Your own work stays on your branch. You keep the app after the workshop.</p>
+  </footer>
+
+  <aside class="notes">
+    <p>RAG means retrieval-augmented generation: find the relevant text first, then ask the AI to answer from it.</p>
+    <p>Say: "The backlog has 50 cards on purpose. Nobody finishes it by hand. At level 8 your harness does the cards that you do not have time for."</p>
+    <p>Checkpoints: a person who falls behind does not lose the next level. Will can help a person change to a checkpoint.</p>
+    <p>The sample library has 20 short documents about this session. So at level 5 you can ask your app about what you learned.</p>
+  </aside>
+</main>
+<script src="deck.js"></script>
+</body>
+</html>

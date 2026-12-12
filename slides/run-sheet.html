@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How the 2 hours work</title>
+  <link rel="stylesheet" href="deck.css">
+  <link rel="stylesheet" href="intro.css">
+</head>
+<body>
+<main class="slide">
+  <header>
+    <p class="kicker">The plan</p>
+    <h1>How the 2 hours work</h1>
+    <p class="lead">Short levels first. The time goes to levels 5, 7 and 8.</p>
+  </header>
+
+  <section>
+    <!-- Columns are the minutes of each segment: 10 4 8 6 7 17 5 10 18 28 7 = 120. Levels 6 and 7 are one activity of 28 minutes. -->
+    <div class="timeline" style="grid-template-columns: 10fr 4fr 8fr 6fr 7fr 17fr 5fr 10fr 18fr 28fr 7fr">
+      <div class="seg-block other"><b>Start</b><span class="t">10:05<br>10 min</span></div>
+      <div class="seg-block ide"><b>L1</b><span class="t">4</span></div>
+      <div class="seg-block ide"><b>L2</b><span class="t">8</span></div>
+      <div class="seg-block ide"><b>L3</b><span class="t">6</span></div>
+      <div class="seg-block ide"><b>L4</b><span class="t">7</span></div>
+      <div class="seg-block cli"><b>L5</b><span class="t">10:40<br>17 min</span></div>
+      <div class="seg-block other"><b>&#9749;</b><span class="t">5</span></div>
+      <div class="seg-block cli boundary"><b>L6</b><span class="t">11:02<br>10 min</span></div>
+      <div class="seg-block orch"><b>L7</b><span class="t">11:12<br>18 min</span></div>
+      <div class="seg-block orch"><b>L8</b><span class="t">11:30<br>28 min</span></div>
+      <div class="seg-block other"><b>End</b><span class="t">7</span></div>
+    </div>
+    <div class="loop-band" style="grid-template-columns: 10fr 4fr 8fr 6fr 7fr 17fr 5fr 10fr 18fr 28fr 7fr">
+      <span class="none"></span>
+      <span class="in" style="grid-column: span 5">In the loop</span>
+      <span class="none"></span>
+      <span class="out" style="grid-column: span 3">Out of the loop</span>
+    </div>
+
+    <h2 style="margin-top:1.3rem">Each level is the same short cycle</h2>
+    <div class="four">
+      <div class="card"><h3>1. The idea</h3>3 minutes or less from us. Often less than 1 minute.</div>
+      <div class="card"><h3>2. One card</h3>You build one card from the backlog, at that level, with your own tool.</div>
+      <div class="card"><h3>3. The limit</h3>You find what slows you down. That limit is the reason for the next level.</div>
+      <div class="card next"><h3>4. Move up</h3>From level 2, the new feature shows in the browser. Then the next level.</div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="credit">We give the outcome, not the commands. Each person finds how their own tool gets the outcome. Levels 6 and 7 are one activity: 3 agents, then 13, then one orchestrator. The level slides show the build time only, so their minutes are smaller.</p>
+  </footer>
+
+  <aside class="notes">
+    <p>Walk the bar from left to right in 30 seconds. Point at the break: "This is where we cross the trust boundary."</p>
+    <p>Level 1 is only 4 minutes. Most of the room knows it. The early levels go fast on purpose.</p>
+    <p>Say: "We will not tell you which button to press. Your tool is different from your neighbour's tool. We tell you the outcome. You find the way."</p>
+  </aside>
+</main>
+<script src="deck.js"></script>
+</body>
+</html>

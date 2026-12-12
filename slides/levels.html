@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The 8 levels. Where are you?</title>
+  <link rel="stylesheet" href="deck.css">
+  <link rel="stylesheet" href="intro.css">
+</head>
+<body>
+<main class="intro">
+  <p class="kicker">Connections</p>
+  <h1>The 8 levels. Where are you?</h1>
+  <p class="lead"><span class="doit">Note where you think you are <span class="min">1 min</span></span></p>
+
+  <div class="stair-wrap">
+  <!-- One step per level. The step height comes from --n in deck.css. Same values as the "8 levels" deck. -->
+  <ol class="stairs">
+    <li class="ide" style="--n:1"><a><span class="n">1</span><span class="t">Completions and chat</span><span class="who">0 agents</span></a></li>
+    <li class="ide" style="--n:2"><a><span class="n">2</span><span class="t">Agent in the IDE, approvals on</span><span class="who">1 agent, you approve</span></a></li>
+    <li class="ide" style="--n:3"><a><span class="n">3</span><span class="t">Agent in the IDE, rules approve</span><span class="who">1 agent, rules approve</span></a></li>
+    <li class="ide" style="--n:4"><a><span class="n">4</span><span class="t">The wide agent</span><span class="who">1 agent, you review diffs</span></a></li>
+    <li class="cli" style="--n:5"><a><span class="n">5</span><span class="t">One CLI agent</span><span class="who">1 agent, no IDE</span></a></li>
+    <li class="cli" style="--n:6"><a><span class="n">6</span><span class="t">Up to 5 agents</span><span class="who">agents in parallel</span></a></li>
+    <li class="orch" style="--n:7"><a><span class="n">7</span><span class="t">10+ agents by hand</span><span class="who">10+ agents</span></a></li>
+    <li class="orch" style="--n:8"><a><span class="n">8</span><span class="t">Your own orchestrator</span><span class="who">a harness</span></a></li>
+  </ol>
+
+  <!-- Trust per level, 0 to 100: 5, 10, 22, 30, 38, 78, 90, 100. Point y = 100 - 0.9 * trust. -->
+  <div class="stair-trust">
+    <span class="label">Trust</span>
+    <svg viewBox="0 0 800 100" preserveAspectRatio="none" aria-hidden="true">
+      <polygon class="area" points="50,100 50,96 150,91 250,80 350,73 450,66 550,30 650,19 750,10 750,100"/>
+      <polyline class="line" points="50,96 150,91 250,80 350,73 450,66 550,30 650,19 750,10"/>
+    </svg>
+    <div class="words">
+      <span>Very low</span><span>Low</span><span>Medium</span><span>Medium</span>
+      <span>Medium</span><span>High</span><span>Very high</span><span>Very high</span>
+    </div>
+  </div>
+  <div class="trust-boundary"><span>The trust boundary: you stop watching</span></div>
+  </div>
+
+  <div class="stair-groups">
+    <span class="ide" style="--span:4">IDE</span>
+    <span class="cli" style="--span:2">CLI</span>
+    <span class="orch" style="--span:2">Orchestrator</span>
+  </div>
+
+  <div class="stair-loops">
+    <span class="in" style="--span:5"><b>In the loop</b> You watch and steer each step</span>
+    <span class="out" style="--span:3"><b>Out of the loop</b> You set goals and check results</span>
+  </div>
+
+  <p class="credit">Based on Steve Yegge's eight stages in <em>Welcome to Gas Town</em> (January 2026).</p>
+
+  <aside class="notes">
+    <p>Ask each person to note in their head the level where they think they are. Do not ask people to stand or to say it. Give them 30 seconds.</p>
+    <p>Use the signals to help people choose. Level 2: "You approve each action." Level 3: "Rules approve, but you still watch." Level 5: "You use an agent in the terminal." Level 6: "You run 2 or more agents at the same time."</p>
+    <p>Say: "Most rooms sit at level 2 or 3. In 2 hours we visit all 8. Your goal for Monday is one level up, not level 8."</p>
+    <p>Point at the dashed line before level 6. "That line is the trust boundary. Today we cross it after the break."</p>
+  </aside>
+</main>
+<script src="deck.js"></script>
+</body>
+</html>
