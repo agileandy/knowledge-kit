@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Level 7: Talk to one agent</title>
+  <link rel="stylesheet" href="deck.css">
+  <link rel="stylesheet" href="intro.css">
+</head>
+<body>
+<main class="slide">
+  <header>
+    <p class="kicker">Level 7 of 8 <span class="group orch">Orchestrator</span><span class="loop out">Out of the loop</span></p>
+    <h1><span class="num">7</span>Talk to one agent</h1>
+    <p class="lead"><span class="doit">Give 10 new cards to an orchestrator. Then talk only to it <span class="min">7 min</span></span></p>
+  </header>
+
+  <section class="split">
+    <div class="card todo">
+      <h3>Do this</h3>
+      <ol>
+        <li>Start the orchestrator in a new pane, with the command on the right. Copy it from <code>workbook/L7.md</code>.</li>
+        <li>Tell it: "Read <code>workbook/ORCHESTRATOR_BRIEF.md</code> and do it. Use tmux." With herdr, say "Use herdr." No herdr or tmux? Pair with a neighbour.</li>
+        <li>Talk only to the orchestrator. Ask it for the state of each card.</li>
+        <li>Count each time that you touch a worker pane.</li>
+      </ol>
+      <p class="result">Done when: the orchestrator tells you the state of each card, and the count is zero.</p>
+    </div>
+
+    <div class="col">
+      <div class="card how"><h3>Start the orchestrator</h3>
+<pre>claude --permission-mode acceptEdits --allowedTools "Bash(tmux *)" \
+ "Bash(git worktree *)" "Bash(git add *)" "Bash(git commit *)" \
+ "Bash(git merge *)" "Bash(python* -m unittest*)"</pre>
+        <p>With herdr, use <code>"Bash(herdr *)"</code> in place of <code>"Bash(tmux *)"</code>.</p>
+        <p class="warn"><b>Caution:</b> it types into your agents with no approval.</p>
+      </div>
+      <div class="card"><h3>What <code>ORCHESTRATOR_BRIEF.md</code> tells it</h3>
+        <ul>
+          <li>Do no card work. Do not change or judge code or tests.</li>
+          <li>Run each command alone, with no loops or variables.</li>
+          <li>Start a worker for each card from C41 to C50, 5 at a time at most. Check each one every 20 seconds.</li>
+          <li>Test and integrate each card that passes.</li>
+          <li>Stop and ask you if a card fails its tests 2 times, or if a question blocks a card.</li>
+        </ul>
+        <p class="hint">It also has the tmux and herdr lines that start, read and answer each worker.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="credit">No card C41? Run <code>git fetch</code>, then <code>git restore --source origin/main BACKLOG.md</code>.</p>
+  </footer>
+
+  <aside class="notes">
+    <p>11:18 to 11:25. Concept 1 minute, practice 6 minutes.</p>
+    <p>Concept: "At level 6 and at the start of level 7, you spoke to each agent. Now you speak to one agent, and it speaks to the others. Your work changes from dispatch to the brief of one agent."</p>
+    <p>Show, 30 seconds: start an orchestrator pane and ask it "What is the state of each pane?" Do not show its prompt.</p>
+    <p>The orchestrator needs herdr or tmux. The split panes of a terminal do not let it start, read or answer a worker. There is no sub-agent route: a person with no herdr or tmux pairs with a neighbour.</p>
+    <p>The attendee copies only the start command and one sentence. The rule, the job and the tmux and herdr lines are in <code>workbook/ORCHESTRATOR_BRIEF.md</code> in the capstone repo, so nobody types them from the screen.</p>
+    <p>In the novice test, the orchestrator told 2 workers that their tests were wrong. Each worker changed its test, and the test passed. So the orchestrator does not judge the tests.</p>
+    <p>The first rule in the brief is the important one. An orchestrator that does card work fills its context and loses track of the workers. In your 10-hour run, the coordinator used only 300,000 tokens, because the work stayed with the workers.</p>
+    <p>The start command allows only the commands that the orchestrator needs. In novice run 3, an approval for later commands did not cover loops, variables or quoted text, so the orchestrator asked for 16 approvals. Do not tell the room to use that option. That is why the rule says "Run each command alone, with no loops or variables". The same run wrote helper scripts to a temporary folder outside the capstone folder.</p>
+    <p>Time: novice run 3 took 11.5 minutes with 3 workers at a time and 16 approvals. The orchestrator waited with fixed sleeps of 45 to 100 seconds. So the job says a maximum of 5 at a time and a check every 20 seconds.</p>
+    <p>herdr agent names must be lowercase, for example <code>c41</code>. <code>agent start</code> needs an empty pane, so the orchestrator splits a pane first. In tmux, the window name C41 is the target of each command. The brief does not use <code>$PWD</code>: a test on 2026-12-10 showed that the tmux allow rule refuses a command with a variable. The orchestrator runs <code>pwd</code> one time and uses the full path.</p>
+    <p>Do not tell the room how the orchestrator keeps its record. That is the discussion on the next slide.</p>
+    <p>Why new cards: in the novice test, the C09 to C18 agents finished in about 1 minute. When this slide starts, the orchestrator has no work left from the level 7 cards. C41 to C50 are 10 small, parallel-safe cards that only read the library: recent, reading time, phrase, links, todos, questions, timeline, quotes, acronyms and code blocks.</p>
+    <p>The orchestrator can also take over the level 7 agents that still work.</p>
+    <p>A person with fewer agents does the same practice. The number of workers is not important here.</p>
+  </aside>
+</main>
+<script src="deck.js"></script>
+</body>
+</html>

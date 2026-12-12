@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Clicker test</title>
+  <style>
+    body { font: 1.4rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 2rem; background: #f3f5fb; }
+    h1 { font-size: 1.8rem; }
+    #log { font-family: ui-monospace, Menlo, monospace; font-size: 1.1rem; background: #fff; border-radius: 0.5rem; padding: 1rem; min-height: 12rem; }
+    #log div:first-child { font-weight: 700; color: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <h1>Clicker test</h1>
+  <p>Click this page once. Then press each button on the clicker. Each event shows below, the newest first.</p>
+  <div id="log"></div>
+  <script>
+    const log = document.getElementById("log");
+    const add = (text) => {
+      const row = document.createElement("div");
+      row.textContent = text;
+      log.prepend(row);
+      while (log.children.length > 15) log.lastChild.remove();
+    };
+    document.addEventListener("keydown", (e) => {
+      e.preventDefault();
+      add(`keydown  key="${e.key}"  code="${e.code}"  keyCode=${e.keyCode}` +
+          `${e.shiftKey ? "  +shift" : ""}${e.metaKey ? "  +cmd" : ""}${e.ctrlKey ? "  +ctrl" : ""}${e.altKey ? "  +alt" : ""}`);
+    });
+    document.addEventListener("mousedown", (e) => add(`mouse button ${e.button}`));
+    document.addEventListener("contextmenu", (e) => e.preventDefault());
+    document.addEventListener("wheel", (e) => add(`wheel  deltaY=${Math.round(e.deltaY)}`), { passive: true });
+  </script>
+</body>
+</html>

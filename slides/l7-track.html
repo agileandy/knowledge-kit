@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Level 7: How does the orchestrator keep track?</title>
+  <link rel="stylesheet" href="deck.css">
+  <link rel="stylesheet" href="intro.css">
+</head>
+<body>
+<main class="slide">
+  <header>
+    <p class="kicker">Level 7 of 8 <span class="group orch">Orchestrator</span><span class="loop out">Out of the loop</span></p>
+    <h1><span class="num">7</span>How does the orchestrator keep track?</h1>
+    <p class="lead"><span class="doit">Ask your orchestrator for the state of each card. Then check its answer. Check with <code>git log --oneline</code> and <code>git ls-files</code> <span class="min">5 min</span></span></p>
+  </header>
+
+  <section>
+    <h2>4 questions for you, then for the room</h2>
+    <div class="four">
+      <div class="card"><span class="big-num">1</span><h3>Where is the record?</h3>In the memory of the orchestrator, or in a file? What stays if the orchestrator starts again?</div>
+      <div class="card"><span class="big-num">2</span><h3>How does it know that an agent waits?</h3>Does it look at each session again and again? Or does something tell it?</div>
+      <div class="card"><span class="big-num">3</span><h3>How does it know that a card is done?</h3>The agent says so, or a test says so?</div>
+      <div class="card"><span class="big-num">4</span><h3>How much does it read?</h3>All the output of each session, or one short result?</div>
+    </div>
+  </section>
+
+  <footer>
+    <p><span class="demo-flag">demo</span><a class="live-link" href="http://127.0.0.1:8765" target="_blank" rel="noopener">Agent watcher</a></p>
+    <p class="credit">Finish early? Build a simple event stream with a hook: the advanced section of <code>workbook/L7.md</code>.</p>
+  </footer>
+
+  <aside class="notes">
+    <p>11:25 to 11:30. Each person 1 minute, the room 4 minutes.</p>
+    <p>First, each person checks one answer of their orchestrator against the pane or the tests. Ask: "Was the orchestrator correct?"</p>
+    <p>A live example from novice run 3: the orchestrator said that git had 23 committed report files. <code>git ls-files</code> showed none, because git ignores <code>report-*.md</code>. The merge state in <code>git log --oneline</code> was correct.</p>
+    <p>Question 1: one source of truth. A ledger file holds the state of each card: queued, building, review, merged or blocked. The memory of an agent is not a record. It goes when the context fills or the session ends.</p>
+    <p>Question 2: the terminal knows the state of each agent: working, waiting for you, or done. The orchestrator asks the terminal, or a worker sends a message. An agent that is alive is not always making progress, so the orchestrator also records the last progress time.</p>
+    <p>Demo, after question 2: before the session, run <code>agent-watch</code>. Then click "Agent watcher" (http://127.0.0.1:8765). Show that hooks send each agent event to one stream, so nobody reads a pane to know that an agent waits. The advanced section of L7 builds a small version of this.</p>
+    <p>Question 3: never accept a "done" that an agent reports about itself. The tests decide.</p>
+    <p>Question 4: a worker writes <code>report.md</code>. The orchestrator reads only that short result. The file is the record. A message is only the wake signal, and messages get lost.</p>
+    <p>Say the signal: "Move up when you repeat the same dispatch steps every day. That is an algorithm." The orchestrator did those steps with a model. Level 8 does them with code.</p>
+    <p>Before level 8: each person stops the agents that still run. The harness does the cards that are not integrated.</p>
+  </aside>
+</main>
+<script src="deck.js"></script>
+</body>
+</html>

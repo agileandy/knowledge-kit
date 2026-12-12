@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Level 5: One CLI agent</title>
+  <link rel="stylesheet" href="deck.css">
+  <link rel="stylesheet" href="intro.css">
+</head>
+<body>
+<main class="slide">
+  <header>
+    <p class="kicker">Level 5 of 8 <span class="group cli">CLI</span><span class="loop in">In the loop</span></p>
+    <h1><span class="num">5</span>One CLI agent</h1>
+    <p class="lead">The IDE goes away. Give the agent context, read its plan, then let it execute.</p>
+    <p class="lead"><span class="doit">Build card C05 from the terminal. Then ask your app a question <span class="min">12 min</span></span></p>
+  </header>
+
+  <section class="split">
+    <div class="card todo">
+      <h3>Do this</h3>
+      <ol>
+        <li>Start your agent in the terminal, in the capstone folder.</li>
+        <li>Get the agent to write a context file for the capstone: <code>CLAUDE.md</code>, <code>AGENTS.md</code> or the rules file of your tool.</li>
+        <li>Get a plan for card C05. Read the plan. Correct it.</li>
+        <li>Let it execute with the setting in <code>workbook/L5.md</code>. Approve any other safe command once. The goal is fewer approvals, not zero.</li>
+        <li>Make the tests pass. The tests use the fake agent.</li>
+        <li>Put your agent command in <code>agent_command</code> in <code>config.json</code>, for example <code>["claude", "-p", "{prompt}"]</code>. Other tools: <code>workbook/L8.md</code>. Commit your work, with <code>config.json</code>. Start the app again. Ask "What happens at level 8?"</li>
+      </ol>
+      <p class="result">Done when: the Ask page gives an answer with citations.</p>
+    </div>
+
+    <div class="col">
+      <div class="card"><span class="big-num">C05</span><h3>Ask</h3>A user asks a question in plain language. The app gives an answer that cites passages from the library.</div>
+      <div class="card room"><h3>At the end</h3>Write on a sticky note how long you waited for the agent.</div>
+      <div class="card"><h3>Why step 6</h3>Step 6 proves that a script can start your agent. Level 8 needs this.</div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="credit">Level 4 not complete? Commit your work. Then run <code>git switch -c from-L4 origin/solution/L4</code>.</p>
+  </footer>
+
+  <aside class="notes">
+    <p>10:40 to 10:57. Concept 3 minutes, practice 12 minutes, conclusion 2 minutes.</p>
+    <p>Concept: the agent in the terminal. A context file for the project. Plan first, then execute. The tests are the check. The agent becomes programmable: a script can start it with a prompt, a model and a thinking level. Read the exit code, not the words.</p>
+    <p>This is the largest card of the session. A person who does not finish in 12 minutes starts level 6 from the <code>solution/L5</code> checkpoint. Only a person with another agent does step 6 there.</p>
+    <p>Conclusion: two people read the answer from their app to the room. This is the first time that the room sees a working RAG tool.</p>
+    <p>The wait time on the sticky note is the grey gap in the loops slide at the break.</p>
+    <p>Show, 30 seconds: a stop hook that sends a notification to your phone. "The question changes from 'Is the agent right?' to 'Is the agent done?'" Then pipe the test output into a headless agent: "Group the failures by cause."</p>
+    <p>Ask: "What would you script?" Typical answers: release notes, issue triage, flaky test reports.</p>
+    <p>Say the signal: "Move up when you wait for the agent. So you start a second one."</p>
+  </aside>
+</main>
+<script src="deck.js"></script>
+</body>
+</html>

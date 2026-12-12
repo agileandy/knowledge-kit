@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start your app</title>
+  <link rel="stylesheet" href="deck.css">
+  <link rel="stylesheet" href="intro.css">
+</head>
+<body>
+<main class="slide">
+  <header>
+    <p class="kicker">Concrete practice</p>
+    <h1>Start your app</h1>
+    <p class="lead"><span class="doit">Start the app and run the tests <span class="min">4 min</span></span></p>
+  </header>
+
+  <section class="split">
+    <div class="card commands">
+      <h3>In the terminal</h3>
+      <pre><code>git clone https://github.com/agileandy/knowledge-kit
+cd knowledge-kit
+python -m kit                 # open http://localhost:8000
+python -m unittest            # in a second terminal
+git add -A                    # "Commit your work" is
+git commit -m "C01"           # these 2 commands</code></pre>
+      <p class="result">6 tests show errors. That is correct. Card C01 is your first card, at level 1.</p>
+      <p class="hint" style="margin-top:0.5rem">No <code>python</code> on macOS or Linux? Use <code>python3</code>. If you use <code>python3</code>, use <code>python3</code> in each brief and rule too. On Windows, if <code>python</code> opens the Microsoft Store, Python is not installed. Port in use? <code>python -m kit --port 8001</code>. Cloned before today? Run <code>git pull</code>.</p>
+    </div>
+
+    <div class="col">
+      <div class="card concern"><h3>Safe from the start</h3>
+        <ul>
+          <li>Commit before each agent run. Git is the undo.</li>
+          <li>Remove approvals only for the capstone folder.</li>
+          <li>No secrets and no customer data in a prompt.</li>
+          <li>A maximum of 3 agents for each person, until level 7.</li>
+        </ul>
+      </div>
+      <div class="card room"><h3>The handout</h3>
+        <p><code>LEVELS.md</code> in the repo: a workbook page for each level, with each command to copy, and exercises for after today.</p>
+        <p class="hint">Open it in the preview of your IDE, so the links work. VS Code: <code>Cmd+Shift+V</code>, or <code>Ctrl+Shift+V</code> on Windows.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="credit">A problem? Put a hand up. Will comes to you. If your setup does not work in 4 minutes, join a neighbour.</p>
+  </footer>
+
+  <aside class="notes">
+    <p>The last slide of the opening. After this, the levels start. Each level has one guide slide that stays up during the practice.</p>
+    <p>Most people cloned the repo in the pre-work. They only start the app and run the tests.</p>
+    <p>The 6 tests with errors are the C01 tests. The terminal says "FAILED (errors=6)". Say it before people panic: "Red is correct. Level 1 makes them green."</p>
+    <p>Point at the 2 git lines. Each slide says "Commit your work". These 2 commands do it. Use the card number in the message.</p>
+    <p>Will walks the room. A person with no working setup after 4 minutes joins a neighbour. Do not wait for every person. Start level 1 at 10:15.</p>
+  </aside>
+</main>
+<script src="deck.js"></script>
+</body>
+</html>

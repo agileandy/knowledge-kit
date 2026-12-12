@@ -1,0 +1,205 @@
+/* Extra parts for the Speedrun intro deck. deck.css is a copy of the "8 levels" deck style. */
+
+/* Planned and actual time, at the right end of the bar on each slide (deck.js clock()) */
+.deck-bar .clock {
+  display: flex; flex-direction: column; align-items: flex-end; justify-content: center;
+  line-height: 1.15; font-size: 0.72rem; color: var(--muted); white-space: nowrap; cursor: default;
+}
+.deck-bar .clock b { font-variant-numeric: tabular-nums; color: var(--text); font-size: 0.82rem; }
+.deck-bar .clock .ok b { color: var(--good); }
+.deck-bar .clock .late b { color: var(--warn); }
+.deck-bar .clock .very-late b { color: #b91c1c; }
+
+/* Title slide */
+/* The event name, larger than the small label on the other slides */
+.kicker.event { font-size: 1.25rem; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 0.5rem; }
+/* The presenter, large, with the co-host, then the venue and the time on the line below */
+.title-host { margin: 0 0 1.4rem; padding-left: 0.9rem; border-left: 4px solid var(--accent); }
+.host-name { margin: 0; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; }
+.host-name .cohost { font-size: 1.3rem; font-weight: 650; color: #374151; }
+/* Each presenter name with the company logo under it */
+.hosts { display: flex; align-items: flex-start; gap: 2.5rem; }
+.host { display: flex; flex-direction: column; align-items: flex-start; }
+.host .host-name { min-height: 2.2rem; display: flex; align-items: flex-end; }
+.host-logo { height: 6.8rem; width: auto; margin-top: 0.4rem; }
+.host-logo.on-light { filter: brightness(0) saturate(100%) opacity(0.85); height: 2.6rem; margin-top: 1.2rem; }
+.host-venue { margin: 0.25rem 0 0; font-size: 1.05rem; color: var(--muted); }
+.host-time { font-weight: 600; color: var(--text); }
+.host-time::before { content: "\00B7"; margin: 0 0.5rem; color: var(--muted); font-weight: 400; }
+.promise { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+.promise .card h3 { color: var(--accent); }
+
+/* Title slide race: a person runs along levels 1 to 8 and turns into a robot one part
+   at a time. Each part of the figure has a human form (.h) and a robot form (.r) on the same
+   skeleton, so the two forms swing together. One cycle is 9 s. Times in the cycle:
+     20% level 2: a visor       32% level 3: robot arms     44% level 4: robot legs
+     55% level 5: robot body and head
+     62% the trust boundary: power on, speed lines, and the robot runs 2 times faster
+   The percentages in run, spark and the swaps must agree. */
+.race { position: relative; margin: 0 0 1.3rem; }
+.race-lane { position: relative; height: 7.8rem; overflow: hidden; container-type: inline-size; }
+.race-track { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; }
+.race-track span {
+  color: #fff; font-size: 0.72rem; font-weight: 700; text-align: center;
+  border-radius: 0.3rem; padding: 0.08rem 0;
+}
+.race-track .ide { background: var(--ide); }
+.race-track .cli { background: var(--cli); }
+.race-track .orch { background: var(--orch); }
+
+.runner {
+  position: absolute; left: 0; bottom: 0.15rem; width: 5.6rem; height: 7rem;
+  animation: run 9s linear infinite;
+}
+.runner svg {
+  position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+  transform-origin: 50% 100%; animation: power 9s linear infinite;
+}
+.runner .h { color: var(--ide); }
+.runner .r { color: var(--orch); }
+.runner .spark {
+  position: absolute; left: 50%; top: 45%; width: 6rem; height: 6rem; margin: -3rem 0 0 -3rem;
+  border-radius: 50%; border: 3px solid var(--trust);
+  background: radial-gradient(circle, color-mix(in srgb, var(--trust) 35%, transparent) 0%, transparent 65%);
+  opacity: 0; animation: spark 9s linear infinite;
+}
+
+/* Limbs swing about the hip or the shoulder. Pair a and pair b are out of phase. */
+.runner .limb { transform-box: view-box; animation: stride 0.42s ease-in-out infinite alternate; }
+.runner .leg { transform-origin: 19px 29px; }
+.runner .arm { transform-origin: 22px 15px; }
+.runner .limb.b { animation-delay: -0.42s; }
+.runner .back { opacity: 0.5; }
+.runner .eye { animation: blink 1.2s steps(1) infinite; }
+
+/* The part swaps. "on" shows a robot part, "off" hides a human part. */
+.runner .on2  { animation: on2 9s linear infinite; }
+.runner .on3  { animation: on3 9s linear infinite; }  .runner .off3 { animation: off3 9s linear infinite; }
+.runner .on4  { animation: on4 9s linear infinite; }  .runner .off4 { animation: off4 9s linear infinite; }
+.runner .on5  { animation: on5 9s linear infinite; }  .runner .off5 { animation: off5 9s linear infinite; }
+.runner .on6  { animation: on6 9s linear infinite; }
+@keyframes on2  { 0%, 19% { opacity: 0; } 21%, 100% { opacity: 1; } }
+@keyframes on3  { 0%, 31% { opacity: 0; } 33%, 100% { opacity: 1; } }
+@keyframes off3 { 0%, 31% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@keyframes on4  { 0%, 43% { opacity: 0; } 45%, 100% { opacity: 1; } }
+@keyframes off4 { 0%, 43% { opacity: 1; } 45%, 100% { opacity: 0; } }
+@keyframes on5  { 0%, 54% { opacity: 0; } 56%, 100% { opacity: 1; } }
+@keyframes off5 { 0%, 54% { opacity: 1; } 56%, 100% { opacity: 0; } }
+@keyframes on6  { 0%, 61% { opacity: 0; } 63%, 100% { opacity: 1; } }
+
+@keyframes run {
+  0%   { transform: translateX(-7rem); }
+  62%  { transform: translateX(calc(62.5cqw - 2.8rem)); }
+  80%  { transform: translateX(calc(100cqw + 1rem)); }
+  100% { transform: translateX(calc(100cqw + 1rem)); }
+}
+/* A small pop at each part swap, and a big flash at the boundary */
+@keyframes spark {
+  0%, 18%  { opacity: 0; transform: scale(0.2); }  20% { opacity: 0.6; transform: scale(0.5); }  24% { opacity: 0; transform: scale(0.8); }
+  30%      { opacity: 0; transform: scale(0.2); }  32% { opacity: 0.6; transform: scale(0.5); }  36% { opacity: 0; transform: scale(0.8); }
+  42%      { opacity: 0; transform: scale(0.2); }  44% { opacity: 0.6; transform: scale(0.5); }  48% { opacity: 0; transform: scale(0.8); }
+  53%      { opacity: 0; transform: scale(0.2); }  55% { opacity: 0.6; transform: scale(0.5); }  58% { opacity: 0; transform: scale(0.8); }
+  59%      { opacity: 0; transform: scale(0.2); }  62% { opacity: 1; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(1.8); }
+}
+@keyframes power {
+  0%, 61% { transform: scale(1); }
+  64%     { transform: scale(1.15); }
+  68%, 100% { transform: scale(1); }
+}
+@keyframes stride { from { transform: rotate(32deg); } to { transform: rotate(-32deg); } }
+@keyframes blink { 0%, 90% { opacity: 1; } 91%, 100% { opacity: 0.2; } }
+
+/* No motion: a half-changed figure stands before the boundary, with a robot visor and arms. */
+@media (prefers-reduced-motion: reduce) {
+  .runner, .runner * { animation: none !important; }
+  .runner { transform: translateX(calc(62.5cqw - 7rem)); }
+  .runner .on2, .runner .on3, .runner .off4, .runner .off5 { opacity: 1; }
+  .runner .off3, .runner .on4, .runner .on5, .runner .on6 { opacity: 0; }
+}
+
+/* A big instruction for the room, for example "Stand on the line" */
+.doit {
+  display: inline-flex; align-items: center; gap: 0.7rem;
+  background: var(--good); color: #fff; border-radius: 999px;
+  padding: 0.35rem 1.1rem; font-weight: 700; font-size: 1.05rem;
+}
+.doit .min { background: rgba(255, 255, 255, 0.22); border-radius: 999px; padding: 0.05rem 0.55rem; font-size: 0.85rem; }
+/* Code on the green bar: white text on a darker pill, not the light page code style */
+.doit code { background: rgba(0, 0, 0, 0.28); color: #fff; font-weight: 700; white-space: nowrap; }
+
+/* Four cards in a row */
+.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; align-content: start; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; align-content: start; }
+.big-num { display: block; font-size: 2.2rem; font-weight: 800; color: var(--accent); line-height: 1; margin-bottom: 0.35rem; }
+
+/* The capstone flow: ingest, search, cite, ask */
+.pipeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem; margin: 0.4rem 0 0; }
+.pipeline .card { position: relative; border-top: 3px solid var(--accent); }
+.pipeline .card:not(:last-child)::after {
+  content: "\25B6"; position: absolute; right: -1.2rem; top: 50%; transform: translateY(-50%);
+  color: var(--muted); font-size: 0.8rem;
+}
+
+/* Run sheet: one block for each segment. The width of a block is its share of the 120 minutes. */
+.timeline { display: grid; gap: 3px; margin: 0.6rem 0 0.2rem; }
+.timeline .seg-block {
+  border-radius: 0.4rem; padding: 0.45rem 0.3rem; min-height: 5.2rem;
+  display: flex; flex-direction: column; justify-content: space-between;
+  color: #fff; font-size: 0.78rem; line-height: 1.15; overflow: hidden;
+}
+.timeline .seg-block b { font-size: 1rem; }
+.timeline .seg-block .t { opacity: 0.9; }
+.timeline .ide { background: var(--ide); }
+.timeline .cli { background: var(--cli); }
+.timeline .orch { background: var(--orch); }
+.timeline .other { background: #94a3b8; }
+.timeline .boundary { box-shadow: -4px 0 0 0 var(--loop-out); }
+.loop-band { display: grid; gap: 3px; font-size: 0.78rem; font-weight: 700; }
+.loop-band span { padding: 0.2rem 0.5rem; border-radius: 0.3rem; color: #fff; }
+.loop-band .in { background: var(--loop-in); }
+.loop-band .out { background: var(--loop-out); }
+.loop-band .none { background: transparent; }
+
+/* Commands to type */
+.commands pre { font-size: 0.95rem; margin: 0.4rem 0 0; white-space: pre; }
+.commands .result { margin-top: 0.6rem; color: var(--good); font-weight: 700; }
+
+/* Level slides. Two lead lines: the idea, then the instruction for the room. */
+main.slide .lead + .lead { margin-top: 0.55rem; }
+
+/* The steps of a practice. Large, so that people can read them from their tables. */
+.todo ol { font-size: 1.02rem; padding-left: 1.3rem; margin-top: 0.3rem; }
+.todo li { margin: 0.4rem 0; }
+.todo li b { color: var(--accent); }
+.todo pre { font-size: 0.8rem; margin: 0.35rem 0 0; white-space: pre-wrap; }
+.todo .result { margin-top: 0.6rem; color: var(--good); font-weight: 700; }
+
+/* Five cards in a row, for the review of levels 1 to 5 */
+.five { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.8rem; align-content: start; }
+
+/* A wider left column, so that a long command fits on one line and the slide does not scroll */
+.split.wide-left { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+.split.wide-left .todo li { margin: 0.3rem 0; }
+
+/* The commands for the orchestrator at level 7 */
+.card.how p { margin: 0.45rem 0 0.2rem; }
+.card.how pre { margin: 0;  font-size: 0.72rem; line-height: 1.35; white-space: pre; padding: 0.4rem 0.6rem; }
+.card.how pre.gap { margin-top: 0.4rem; }
+.card.how .warn { color: var(--warn); }
+
+/* The harness tiers at level 8 */
+.tiers { list-style: none; padding: 0 !important; }
+.tiers li { display: grid; grid-template-columns: 4.2rem 1fr; gap: 0.6rem; }
+.tiers b { color: var(--orch); }
+
+/* The contact slide: a QR code large enough to scan from the back of the room */
+.contact-page { display: grid; grid-template-columns: auto 1fr; gap: 3rem; align-items: center; }
+.contact-page img { width: min(62vh, 48vw); height: min(62vh, 48vw); display: block; border-radius: 0.6rem; box-shadow: var(--shadow); }
+.contact-page img.brand-logo { width: auto; height: min(26vh, 12rem); border-radius: 0; box-shadow: none; margin: 0 0 1.2rem; }
+.contact-page .scan { font-size: 1.3rem; color: var(--muted); margin: 0 0 0.4rem; }
+.contact-page .email { font-size: 1.9rem; font-weight: 700; margin: 0 0 1.6rem; }
+.contact-page .email a { text-decoration: none; }
+.contact-page .plug { border-top: 3px solid var(--accent-2); font-size: 1.1rem; }
+.contact-page .plug h3 { color: var(--accent-2); font-size: 1.15rem; }
+.contact-page .plug li { margin: 0.4rem 0; }

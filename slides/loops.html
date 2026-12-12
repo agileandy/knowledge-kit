@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>In the loop, out of the loop</title>
+  <link rel="stylesheet" href="deck.css">
+  <link rel="stylesheet" href="intro.css">
+</head>
+<body>
+<main class="slide">
+  <header>
+    <p class="kicker">The trust boundary</p>
+    <h1>In the loop, out of the loop</h1>
+    <p class="lead">The same clock and the same agent speed. The only change is where you stand.</p>
+  </header>
+
+  <!-- Each lane is a timeline. A segment's width is its share of the time. Same as the "8 levels" deck. -->
+  <section class="loops">
+    <div class="card loop-card in">
+      <span class="kicker"><span class="loop in">In the loop</span> Levels 1 to 5</span>
+      <h3>You are the bottleneck</h3>
+      <p>Work moves only as fast as you respond.</p>
+      <div class="lanes">
+        <div class="lane"><span class="seg work" style="--w:2"></span><span class="seg wait" style="--w:3"></span><span class="seg work" style="--w:2"></span><span class="seg wait" style="--w:3"></span><span class="seg work" style="--w:2"></span><span class="seg wait" style="--w:3"></span></div>
+      </div>
+      <p class="result">1 agent. It waits for you after each step.</p>
+    </div>
+
+    <div class="card loop-card out">
+      <span class="kicker"><span class="loop out">Out of the loop</span> Levels 6 to 8</span>
+      <h3>The agents run at full speed</h3>
+      <p>You set the goals and check the results.</p>
+      <div class="lanes">
+        <div class="lane"><span class="seg work" style="--w:13"></span><span class="seg check" style="--w:2"></span></div>
+        <div class="lane"><span class="seg work" style="--w:11"></span><span class="seg check" style="--w:2"></span><span class="seg idle" style="--w:2"></span></div>
+        <div class="lane"><span class="seg work" style="--w:12"></span><span class="seg check" style="--w:2"></span><span class="seg idle" style="--w:1"></span></div>
+      </div>
+      <p class="result">Many agents. You check each result at the end.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="legend">
+      <span><i class="seg work"></i>Agent works</span>
+      <span><i class="seg wait"></i>Agent waits for you</span>
+      <span><i class="seg check"></i>You check the result</span>
+    </div>
+  </footer>
+
+  <aside class="notes">
+    <p>11:01 to 11:02. 1 minute. This is the only concept at the break.</p>
+    <p>Show the two timelines. The same clock and the same agent speed. In the loop, the grey gaps are the person.</p>
+    <p>Point at a grey gap: "This is the time on your sticky note."</p>
+    <p>Say: "A faster model does not make the grey gaps smaller. Only where you stand changes them. After the break, you leave the loop."</p>
+  </aside>
+</main>
+<script src="deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Level 1: Completions and chat</title>
+  <link rel="stylesheet" href="deck.css">
+  <link rel="stylesheet" href="intro.css">
+</head>
+<body>
+<main class="slide">
+  <header>
+    <p class="kicker">Level 1 of 8 <span class="group ide">IDE</span><span class="loop in">In the loop</span></p>
+    <h1><span class="num">1</span>Completions and chat</h1>
+    <p class="lead">AI suggests, and you integrate.</p>
+    <p class="lead"><span class="doit">Get the function from a chat. Make the tests pass <span class="min">3 min</span></span></p>
+  </header>
+
+  <section class="split">
+    <div class="card todo">
+      <h3>Do this</h3>
+      <ol>
+        <li>Read card C01 in <code>BACKLOG.md</code>.</li>
+        <li>Ask a chat assistant for the function. Use the chat only, not an agent.</li>
+        <li>Replace the <code>split_passages</code> function in <code>kit/core/passages.py</code> with the answer.</li>
+        <li>Run <code>python -m unittest</code>.</li>
+      </ol>
+      <p class="result">Done when: the 6 red tests are green.</p>
+    </div>
+
+    <div class="col">
+      <div class="card"><span class="big-num">C01</span><h3>Passages</h3>One function, <code>split_passages</code>, splits a document into passages of 80 words, with an overlap of 20 words.</div>
+      <div class="card concern"><h3>The chat knows only what you paste</h3>Paste the acceptance criteria and the test. No secrets and no customer data in a prompt.</div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="credit">A problem? Put a hand up. Will comes to you.</p>
+  </footer>
+
+  <aside class="notes">
+    <p>10:15 to 10:19. Concept 1 minute, practice 3 minutes. Most of the room knows this level, so go fast.</p>
+    <p>Show, 30 seconds: ask a chat for "a function to split text into passages". Then ask again with the passage size, the overlap, one example and the test. Compare the two answers. Context is the input.</p>
+    <p>Conclusion: "Who did the integration?" The answer is: you.</p>
+    <p>Say the signal: "Move up when you copy more than you type."</p>
+    <p>Bridge to level 2: "What if the chat could open the files and run the tests itself?"</p>
+  </aside>
+</main>
+<script src="deck.js"></script>
+</body>
+</html>

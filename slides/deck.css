@@ -1,0 +1,373 @@
+/* Shared style for the "8 levels of agentic coding" deck.
+   Each page is one slide that fits the window with no vertical scroll.
+   All sizes are in rem, and the root font size follows the window size. */
+
+/* Light theme */
+:root {
+  --bg: #f4f6fb;
+  --bg-2: #e8ecf5;
+  --card: #ffffff;
+  --line: #d3d9e8;
+  --text: #111827;
+  --muted: #4b5563;
+  --accent: #0369a1;
+  --accent-2: #6d28d9;
+  --warn: #b45309;
+  --good: #047857;
+  --ide: #0369a1;
+  --cli: #6d28d9;
+  --orch: #b45309;
+  --loop-in: #047857;
+  --loop-out: #be185d;
+  --trust: #c2410c;
+  --code-bg: #eef2f8;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --radius: 0.8rem;
+  --bar-h: 2.6rem;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: clamp(12px, min(1.3vw, 2.35vh), 28px); }
+html, body {
+  margin: 0;
+  background: radial-gradient(70rem 40rem at 85% -10%, #dde6fb 0%, var(--bg) 60%);
+  background-attachment: fixed;
+  color: var(--text);
+}
+body { font: 1rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; }
+
+a { color: var(--accent); }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 0.3rem; }
+pre { font-family: var(--mono); font-size: 0.8rem; background: var(--code-bg); border: 1px solid var(--line); border-radius: 0.5rem; padding: 0.6rem 0.8rem; overflow-x: auto; white-space: pre-wrap; }
+pre code { background: none; padding: 0; }
+
+/* Top bar: built by deck.js */
+.deck-bar {
+  position: sticky; top: 0; z-index: 10; height: var(--bar-h);
+  display: flex; align-items: center; gap: 0.8rem;
+  padding: 0 2rem;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.8rem;
+}
+.deck-bar .home { color: var(--muted); text-decoration: none; font-weight: 600; letter-spacing: 0.04em; }
+.deck-bar .steps { display: flex; gap: 0.35rem; flex: 1; }
+.deck-bar .steps a {
+  flex: 1; text-align: center; text-decoration: none;
+  color: var(--muted); padding: 0.2rem 0; border-radius: 0.35rem;
+  border-bottom: 3px solid var(--line);
+}
+.deck-bar .steps a.ide { border-bottom-color: color-mix(in srgb, var(--ide) 45%, transparent); }
+.deck-bar .steps a.cli { border-bottom-color: color-mix(in srgb, var(--cli) 45%, transparent); }
+.deck-bar .steps a.orch { border-bottom-color: color-mix(in srgb, var(--orch) 45%, transparent); }
+.deck-bar .steps a.current { color: var(--text); background: var(--card); font-weight: 700; }
+.deck-bar .arrow {
+  text-decoration: none; color: var(--text); background: var(--card);
+  border: 1px solid var(--line); border-radius: 0.35rem; padding: 0.1rem 0.6rem;
+}
+.deck-bar .arrow.off { visibility: hidden; }
+/* Single-file parts: a level that lives in the other part */
+.deck-bar .steps a.off { opacity: 0.35; cursor: default; }
+.stairs a.off { cursor: default; }
+main[hidden] { display: none !important; }
+.deck-bar .keys { color: var(--muted); }
+
+/* Slide frame: header, body, footer in one window */
+main {
+  max-width: 100rem; margin: 0 auto;
+  min-height: calc(100vh - var(--bar-h));
+  padding: 1.3rem 2.4rem 1.3rem;
+}
+main.slide { display: grid; grid-template-rows: auto 1fr auto; gap: 1rem; }
+
+.kicker { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.75rem; color: var(--muted); font-weight: 700; margin: 0; }
+.kicker .group, .kicker .loop { padding: 0.12rem 0.5rem; border-radius: 999px; margin-left: 0.4rem; color: #fff; }
+.group.ide { background: var(--ide); }
+.group.cli { background: var(--cli); }
+.group.orch { background: var(--orch); }
+.loop.in { background: var(--loop-in); }
+.loop.out { background: var(--loop-out); }
+/* Trust pill: the fill width shows the trust level, from --t (0 to 100) */
+.kicker .trust {
+  margin-left: 0.4rem; padding: 0.12rem 0.5rem; border-radius: 999px;
+  color: var(--text); border: 1px solid var(--trust);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--trust) 55%, transparent) calc(var(--t) * 1%), transparent 0);
+}
+
+h1 { font-size: 2.4rem; line-height: 1.1; margin: 0.3rem 0 0.35rem; }
+h1 .num { color: var(--accent); margin-right: 0.4rem; }
+h2 { font-size: 0.8rem; margin: 0 0 0.5rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; }
+h3 { font-size: 1rem; margin: 0 0 0.25rem; }
+.lead { font-size: 1.2rem; color: var(--muted); margin: 0; }
+.yegge {
+  margin: 0.55rem 0 0; font-size: 0.85rem; color: var(--muted);
+  border-left: 3px solid var(--accent-2); padding-left: 0.7rem;
+}
+.yegge b { color: var(--accent-2); }
+
+/* Body: left column (do, room), right column (concerns) */
+.body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: 1rem; align-content: start; }
+.col { display: flex; flex-direction: column; gap: 1rem; }
+
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 0.75rem 1rem; font-size: 0.92rem;
+  box-shadow: var(--shadow);
+}
+.card p { margin: 0; }
+.card ul, .card ol { margin: 0.2rem 0 0; padding-left: 1.1rem; }
+.card li { margin: 0.2rem 0; }
+.card.concern { border-top: 3px solid var(--warn); }
+.card.room { border-top: 3px solid var(--good); }
+.card.factory { border-top: 3px solid var(--accent); }
+.card.factory h3 { color: var(--accent); }
+.card .tag { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--good); font-weight: 700; margin-bottom: 0.2rem; }
+.card.next h3 { color: var(--accent-2); }
+
+.concerns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; }
+.concerns .card h3 { color: var(--warn); font-size: 0.95rem; }
+.card.try { margin-top: 0.7rem; }
+/* A highlighted idea card, used on level 5 for the programmable agent */
+.card.program { border-top: 3px solid var(--cli); background: color-mix(in srgb, var(--cli) 5%, var(--card)); }
+.card.program h3 { color: var(--cli); }
+.card.program pre { margin: 0.5rem 0 0.4rem; font-size: 0.78rem; white-space: pre; }
+.card .hint { font-size: 0.78rem; color: var(--muted); }
+
+/* Icons: drawn from inline SVG masks, so they take the text colour.
+   Warning triangle on each concern. Arrow on each "Try this yourself". */
+.card.concern h3::before,
+.card.room .tag::before,
+.card.room h3:first-child::before {
+  content: ""; display: inline-block; flex: none;
+  width: 1.05em; height: 1.05em; margin-right: 0.4em; vertical-align: -0.15em;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+.card.concern h3::before {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2 1 21h22L12 2Zm-1 7h2v6h-2V9Zm0 8h2v2h-2v-2Z'/%3E%3C/svg%3E");
+}
+.card.room .tag::before,
+.card.room h3:first-child::before {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 5 5 5-5 5-1.4-1.4 2.6-2.6H6v-2h8.2l-2.6-2.6L13 7Z'/%3E%3C/svg%3E");
+}
+.card.room .tag::before { width: 1.35em; height: 1.35em; vertical-align: -0.35em; }
+.card.room h3:first-child { color: var(--good); }
+
+/* Hover examples: a tile with class "has-tip" holds a .tip with an example from the speaker notes.
+   A magnifier badge marks the tile. On hover or keyboard focus the example opens large, so the room
+   can read it. deck.js places it below or above the tile, so the tile stays visible and clickable.
+   The tip ignores the mouse, so it never steals the hover. */
+.card.has-tip { position: relative; cursor: help; }
+.card.has-tip::after {
+  content: ""; position: absolute; top: 0.45rem; right: 0.45rem;
+  width: 1.25rem; height: 1.25rem; border-radius: 50%;
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5 5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center / 70% no-repeat;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.card.has-tip > h3, .card.has-tip > .tag { padding-right: 1.5rem; }
+.card.has-tip:hover, .card.has-tip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tip {
+  position: fixed; z-index: 30; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: max-content; max-width: min(56rem, 92vw); max-height: 80vh; overflow: auto;
+  padding: 1.2rem 1.5rem; border-radius: var(--radius);
+  background: var(--card); border: 2px solid var(--accent);
+  box-shadow: 0 1rem 3rem rgba(15, 23, 42, 0.35);
+  font-size: 1.25rem; text-align: left; cursor: auto;
+  visibility: hidden; opacity: 0; pointer-events: none;
+  transition: opacity 0.15s ease, visibility 0s linear 0.15s;
+}
+.card.has-tip:hover .tip, .card.has-tip:focus-visible .tip {
+  visibility: visible; opacity: 1;
+  transition: opacity 0.15s ease 0.15s, visibility 0s linear 0.15s;
+}
+.tip .tip-title { margin: 0 0 0.6rem; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); }
+.tip pre { margin: 0; font-size: 1.15rem; line-height: 1.45; white-space: pre; padding: 0.9rem 1.1rem; }
+.tip .tip-note { margin: 0.7rem 0 0; font-size: 1rem; color: var(--muted); }
+.card[data-notify] { cursor: pointer; }
+/* A link from a slide to a live tool, such as the Flight Deck on level 7 */
+/* Live links sit in the footer, left of the "Next level when..." tile */
+.bridge .live-links { grid-column: 1; align-self: center; justify-self: end; }
+.live-link {
+  display: inline-block; margin: 0.35rem 0.4rem 0 0; padding: 0.2rem 0.65rem;
+  border-radius: 999px; background: var(--accent); color: #fff;
+  font-size: 0.8rem; font-weight: 700; text-decoration: none;
+}
+.live-link::after { content: " \2197"; }
+.live-link:hover, .live-link:focus-visible { background: var(--accent-2); }
+/* "demo" badge with a terminal icon: marks a live terminal demo at this point of the talk */
+.demo-flag {
+  display: inline-flex; align-items: center; gap: 0.3em;
+  margin: 0.35rem 0.4rem 0 0; padding: 0.15rem 0.6rem;
+  border: 2px solid var(--cli); border-radius: 999px; color: var(--cli);
+  font: 700 0.8rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.08em;
+}
+.demo-flag::before {
+  content: ""; width: 1.15em; height: 1.15em; background: currentColor;
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M3 4h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm1 2v12h16V6H4Zm2.3 2.3L10 12l-3.7 3.7-1.4-1.4L7.2 12 4.9 9.7l1.4-1.4ZM11 14h6v2h-6v-2Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+.notify-status { display: block; margin-top: 0.3rem; font-size: 0.78rem; color: var(--muted); }
+.notify-status:empty { display: none; }
+.tip .board { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tip .board span { font-family: var(--mono); font-size: 1.1rem; padding: 0.5rem 0.8rem; border-radius: 0.4rem; background: var(--code-bg); border: 1px solid var(--line); }
+
+.bridge { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; gap: 1rem; }
+
+/* "Next level when..." is a right-pointing arrow tile at the bottom right of the slide */
+.card.next {
+  border: none; box-shadow: none;
+  padding-right: 3rem;
+  background: color-mix(in srgb, var(--accent-2) 13%, var(--card));
+  clip-path: polygon(0 0, calc(100% - 1.8rem) 0, 100% 50%, calc(100% - 1.8rem) 100%, 0 100%);
+}
+.bridge .card.next { grid-column: 2; }
+
+/* Mini stairs: built by deck.js in the header of each level slide.
+   The current level is lit. The dashed line is the trust boundary before level 6. */
+main.slide > header { position: relative; }
+.mini-stairs {
+  position: absolute; top: 0; right: 0; width: 13rem; height: 4.2rem;
+  display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; align-items: end;
+}
+.mini-stairs span { height: calc(var(--n) * 12.5%); border-radius: 3px 3px 0 0; background: color-mix(in srgb, var(--c) 22%, transparent); }
+.mini-stairs .ide { --c: var(--ide); }
+.mini-stairs .cli { --c: var(--cli); }
+.mini-stairs .orch { --c: var(--orch); }
+.mini-stairs .current { background: var(--c); box-shadow: 0 0 0.9rem color-mix(in srgb, var(--c) 60%, transparent); }
+.mini-boundary { position: absolute; top: -0.3rem; bottom: 0; left: calc((100% + 3px) * 5 / 8 - 1.5px - 1px); border-left: 2px dashed var(--trust); }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th, td { text-align: left; padding: 0.35rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.68rem; letter-spacing: 0.08em; }
+
+/* Flow strip, used on the factory slide */
+.flow { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; margin: 0.6rem 0 0; }
+.flow span { background: var(--bg-2); border: 1px solid var(--line); border-radius: 0.4rem; padding: 0.2rem 0.5rem; font-size: 0.78rem; }
+.flow i { color: var(--muted); font-style: normal; font-size: 0.78rem; }
+
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+video { width: 100%; max-height: 52vh; border-radius: var(--radius); border: 1px solid var(--line); background: #000; }
+
+/* Speaker notes: a side panel that the presenter opens with N. It does not change the slide layout. */
+.notes {
+  display: none;
+  position: fixed; z-index: 20; top: var(--bar-h); right: 0; bottom: 0;
+  width: min(32rem, 42vw); overflow-y: auto;
+  padding: 1rem 1.3rem; font-size: 0.9rem;
+  background: #fff8eb; border-left: 2px solid var(--warn);
+  box-shadow: -1rem 0 2rem rgba(15, 23, 42, 0.15);
+}
+.notes::before { content: "Speaker notes"; display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--warn); font-weight: 700; margin-bottom: 0.5rem; }
+.notes p { margin: 0 0 0.6rem; }
+.notes ul { margin: 0 0 0.6rem; padding-left: 1.1rem; }
+body.show-notes .notes { display: block; }
+
+/* Intro slide: a staircase of the 8 levels */
+main.intro { display: flex; flex-direction: column; justify-content: center; }
+main.intro .lead { margin-bottom: 1.5rem; }
+.stairs {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.5rem;
+  align-items: end; height: min(21rem, 32vh); overflow: hidden;
+}
+.stair-wrap { position: relative; }
+.stair-trust { position: relative; margin-top: 0.35rem; }
+.stair-trust svg { display: block; width: 100%; height: 5.5rem; }
+.stair-trust .line { fill: none; stroke: var(--trust); stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.stair-trust .area { fill: color-mix(in srgb, var(--trust) 18%, transparent); }
+.stair-trust .label {
+  position: absolute; left: 0.3rem; top: 0;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--trust);
+}
+.stair-trust .words { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.5rem; text-align: center; font-size: 0.7rem; color: var(--muted); margin-top: 0.1rem; }
+/* The dashed line sits in the gap before step 6, where you leave the loop.
+   Column start = 5 * (width + gap) / 8. The label sits to the left, over the lower steps. */
+.trust-boundary {
+  position: absolute; top: 0; bottom: 0; pointer-events: none;
+  left: calc((100% + 0.5rem) * 5 / 8 - 0.25rem - 1px);
+  border-left: 2px dashed var(--trust);
+}
+.trust-boundary span {
+  position: absolute; top: 0; right: 0.45rem; white-space: nowrap;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--trust);
+}
+.stairs li { height: calc(9.5rem + (var(--n) - 1) * (100% - 9.5rem) / 7); animation: rise 0.5s ease-out both; animation-delay: calc(var(--n) * 0.12s); }
+.stairs a {
+  display: flex; flex-direction: column; gap: 0.3rem; height: 100%;
+  padding: 0.7rem 0.75rem; text-decoration: none; color: var(--text);
+  background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--c);
+  border-radius: 0.6rem 0.6rem 0 0;
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--c) 22%, transparent), transparent 70%);
+}
+.stairs a:hover { border-color: var(--c); }
+.stairs .ide { --c: var(--ide); }
+.stairs .cli { --c: var(--cli); }
+.stairs .orch { --c: var(--orch); }
+.stairs .n { font-size: 2rem; font-weight: 800; line-height: 1; color: var(--c); }
+.stairs .t { font-size: 0.85rem; font-weight: 650; line-height: 1.2; }
+.stairs .who { font-size: 0.72rem; color: var(--muted); margin-top: auto; }
+.stair-groups { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.5rem; margin-top: 0.5rem; }
+.stair-groups span {
+  grid-column: span var(--span); text-align: center; padding: 0.3rem 0;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  border-top: 2px solid; color: var(--muted);
+}
+.stair-groups .ide { border-color: var(--ide); }
+.stair-groups .cli { border-color: var(--cli); }
+.stair-groups .orch { border-color: var(--orch); }
+.stair-loops { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.5rem; margin-top: 0.4rem; }
+.stair-loops span {
+  grid-column: span var(--span); text-align: center; padding: 0.45rem 0.6rem;
+  font-size: 0.8rem; color: var(--muted); border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--c) 14%, transparent); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+}
+.stair-loops b { color: var(--c); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.75rem; margin-right: 0.5rem; }
+.stair-loops .in { --c: var(--loop-in); }
+.stair-loops .out { --c: var(--loop-out); }
+.credit { color: var(--muted); font-size: 0.85rem; margin-top: 1.2rem; }
+/* deck.js replays the rise after a pause, so the stairs loop */
+@keyframes rise { from { transform: translateY(40px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .stairs li { animation: none; } }
+
+/* Loops slide: two timelines that compare in the loop and out of the loop */
+.loops { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-content: center; }
+.loop-card { padding: 1.2rem 1.4rem; font-size: 1.05rem; }
+.loop-card.in { border-top: 4px solid var(--loop-in); }
+.loop-card.out { border-top: 4px solid var(--loop-out); }
+.loop-card .kicker { display: block; margin-bottom: 0.6rem; }
+.loop-card .kicker .loop { margin: 0 0.5rem 0 0; }
+.loop-card h3 { font-size: 1.6rem; margin-bottom: 0.3rem; }
+.loop-card.in h3 { color: var(--loop-in); }
+.loop-card.out h3 { color: var(--loop-out); }
+.loop-card .result { color: var(--muted); font-size: 0.85rem; margin-top: 0.6rem; }
+.lanes { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 1rem; }
+.lane { display: flex; gap: 3px; height: 1.6rem; }
+.seg { flex: var(--w); border-radius: 0.3rem; }
+.seg.work { background: var(--accent); }
+.seg.wait { background: repeating-linear-gradient(135deg, #c3cbdc 0 6px, #dfe4ee 6px 12px); }
+.seg.check { background: var(--good); }
+.seg.idle { background: transparent; }
+.legend { display: flex; gap: 1.6rem; justify-content: center; color: var(--muted); font-size: 0.85rem; }
+.legend span { display: flex; align-items: center; gap: 0.5rem; }
+.legend i { display: inline-block; width: 1.6rem; height: 0.9rem; }
+
+/* Portrait or narrow windows: stack the columns and allow a scroll */
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  html { font-size: 14px; }
+  .body, .bridge, .split, .loops { grid-template-columns: 1fr; }
+  .concerns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stairs .t { font-size: 0.75rem; }
+  .stairs .who { display: none; }
+  .stairs a { padding: 0.5rem; }
+}
+
+@media print {
+  .deck-bar, .tip, .card.has-tip::after { display: none; }
+  body { background: #fff; color: #000; }
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Level 6: Up to 5 agents</title>
+  <link rel="stylesheet" href="deck.css">
+  <link rel="stylesheet" href="intro.css">
+</head>
+<body>
+<main class="slide">
+  <header>
+    <p class="kicker">Level 6 of 8 <span class="group cli">CLI</span><span class="loop out">Out of the loop</span></p>
+    <h1><span class="num">6</span>Up to 5 agents</h1>
+    <p class="lead">You stop watching each step. Trust now comes from the tests, not from your eyes.</p>
+    <p class="lead"><span class="doit">Run 3 agents on 3 cards. Integrate the first card that passes <span class="min">8 min</span></span></p>
+  </header>
+
+  <section class="split">
+    <div class="card todo">
+      <h3>Do this</h3>
+      <ol>
+        <li>Commit your work. Make 3 workspaces: <code>git worktree add .worktrees/C06 -b C06</code>, then the same for C07 and C08.</li>
+        <li>Start 3 agents in the capstone folder, with the no-approval setting of L5. Name each pane or window with its card, for example C06.</li>
+        <li>Tell each agent: "Read <code>workbook/WORKER_BRIEF.md</code> and do card C06." Use the card number of that agent.</li>
+        <li>Read <code>.worktrees/C06/report-C06.md</code>. Then review that result.</li>
+        <li>If its tests pass, commit in <code>.worktrees/C06</code>, as on the start slide. Then run <code>git merge --no-edit C06</code> in the capstone folder.</li>
+      </ol>
+      <p class="result">Done when: one card is integrated, and all the tests pass. If your agents are still working, do not stop them.</p>
+    </div>
+
+    <div class="col">
+      <div class="card"><span class="big-num">C06 C07 C08</span><h3>Import, notebook, library page</h3>3 cards that are parallel safe. Each agent gets one card.</div>
+      <div class="card concern"><h3>Caution</h3>At this level, a maximum of 3 agents for each person. With a local model, a maximum of 2.</div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="credit">Level 5 not complete? Commit your work. Then run <code>git switch -c from-L5 origin/solution/L5</code>. Not Claude Code? Do step 6 of level 5.</p>
+  </footer>
+
+  <aside class="notes">
+    <p>11:02 to 11:12. Concept 2 minutes, practice 8 minutes. Levels 6 and 7 are one activity of 28 minutes.</p>
+    <p>Concept: "You now stop watching each step. This is the trust boundary. Trust that came from your eyes must now come from tests, gates and monitors. The checks must exist before you leave the loop."</p>
+    <p>Give each agent one parallel-safe card in its own workspace. The person becomes the reviewer and the integrator.</p>
+    <p>The person makes each workspace in <code>.worktrees/</code>, inside the capstone folder. Git ignores this folder. The agent starts in the capstone folder, so its rules from level 3 apply, and its file edits stay inside the folder of the rules. A workspace outside the folder, for example <code>../kk-C06</code>, asks for an approval of each edit.</p>
+    <p>The agent runs no git command. In novice run 3, each agent ran <code>git worktree add</code> with a <code>cd</code>, and all 3 agents stopped at the same approval. <code>WORKER_BRIEF.md</code> also says "Run each command alone" and "Edit files with your file tools", because joined commands and shell file writes each asked for an approval: 14 prompts for 3 agents in 2.5 minutes.</p>
+    <p>From the second merge, plain <code>git merge</code> opens an editor for the message. <code>--no-edit</code> prevents this.</p>
+    <p>Each report has the card number in its name. Git ignores <code>report-*.md</code>, so the reports stay in the workspaces and never merge.</p>
+    <p>Show, 30 seconds: start 3 agents. Let one agent wait at a question. "Which one finishes first, and how will I know?" A notification for "done" only is not sufficient. "Needs me" comes first.</p>
+    <p>No conclusion at 11:12. Go to level 7. The agents continue. Ask only: "Did an agent wait for you, and how did you know?"</p>
+    <p>Say the signal: "Move up when you run out of attention, not agents."</p>
+  </aside>
+</main>
+<script src="deck.js"></script>
+</body>
+</html>

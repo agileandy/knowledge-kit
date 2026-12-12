@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Level 8: Your own orchestrator</title>
+  <link rel="stylesheet" href="deck.css">
+  <link rel="stylesheet" href="intro.css">
+</head>
+<body>
+<main class="slide">
+  <header>
+    <p class="kicker">Level 8 of 8 <span class="group orch">Orchestrator</span><span class="loop out">Out of the loop</span></p>
+    <h1><span class="num">8</span>Your own orchestrator</h1>
+    <p class="lead">Your level 7 routine becomes software. A harness is a loop.</p>
+  </header>
+
+  <section>
+    <h2>The loop, for each card</h2>
+    <div class="pipeline" style="grid-template-columns: repeat(5, minmax(0, 1fr))">
+      <div class="card"><h3>Read</h3>Read the cards from the backlog.</div>
+      <div class="card"><h3>Give</h3>Give the card to a headless agent, in its own workspace.</div>
+      <div class="card"><h3>Test</h3>Run the tests in the workspace.</div>
+      <div class="card"><h3>Keep</h3>Keep only the results that pass.</div>
+      <div class="card"><h3>Report</h3>Show pass or fail for each card.</div>
+    </div>
+
+    <h2 style="margin-top:1.3rem">Two rules</h2>
+    <div class="split">
+      <div class="card"><span class="big-num">1</span><h3>An agent cannot decide when it is done</h3>A command decides: the card's test file exists and all the tests pass. The agent wrote those tests too, so read the tests of one card.</div>
+      <div class="card"><span class="big-num">2</span><h3>Code where you can, agents where you must</h3>Selection, workspaces, tests, merges and retries are code. Only the card work goes to the agent.</div>
+    </div>
+  </section>
+
+  <footer></footer>
+
+  <aside class="notes">
+    <p>11:30 to 11:33. Concept 3 minutes. Then go to the next slide for the practice.</p>
+    <p>Walk the loop from left to right. Each tile is a job that you did by hand at levels 6 and 7.</p>
+    <p>Rule 1, a live case from the novice test: at level 7, the orchestrator told 2 workers that their tests were wrong. Each worker changed its own test, and then the test passed. The agent writes the tests that grade its own card.</p>
+    <p>Show, if there is time: the factory flow in 3 lanes. "People decide what and why. AI does the work. Code proves that it is done."</p>
+    <p>"AI findings go into a gate. They are never the gate." An AI reviewer with the final decision stopped the work after every third review. Three stops cost 81 hours. One rule change took a batch of 10 features from 36 hours to 10 hours. The model and the agents stayed the same.</p>
+  </aside>
+</main>
+<script src="deck.js"></script>
+</body>
+</html>

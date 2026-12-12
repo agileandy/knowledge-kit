@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Level 4: The wide agent</title>
+  <link rel="stylesheet" href="deck.css">
+  <link rel="stylesheet" href="intro.css">
+</head>
+<body>
+<main class="slide">
+  <header>
+    <p class="kicker">Level 4 of 8 <span class="group ide">IDE</span><span class="loop in">In the loop</span></p>
+    <h1><span class="num">4</span>The wide agent</h1>
+    <p class="lead">Hide the code. The agent fills the screen. You read the diff.</p>
+    <p class="lead"><span class="doit">Build card C04. Accept or reject it from the diff only <span class="min">5 min</span></span></p>
+  </header>
+
+  <section class="split">
+    <div class="card todo">
+      <h3>Do this</h3>
+      <ol>
+        <li>Commit your work.</li>
+        <li>Give card C04 to the agent. Tell it: "Do not commit."</li>
+        <li>Read only the diff: <code>git add -A</code>, then <code>git diff --staged</code>. If the agent committed, <code>git diff HEAD~1</code>. Do not open the files.</li>
+        <li>Accept: <code>git add -A</code>, then <code>git commit -m "C04"</code>. Reject: <code>git stash -u</code>, then tell the agent why.</li>
+        <li>Start the app again. Search for a word.</li>
+      </ol>
+      <p class="result">Done when: the tests pass, and each result shows "Title &gt; Section, line N".</p>
+    </div>
+
+    <div class="col">
+      <div class="card"><span class="big-num">C04</span><h3>Citations</h3>Each search result shows where its passage came from. This change touches several files.</div>
+      <div class="card room"><h3>A stretch, if you finish early</h3>Make a reviewer sub-agent that can only read and search. Send it the diff and the acceptance criteria. Read its verdict, then the diff.</div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="credit">Level 3 not complete? Commit your work. Then run <code>git switch -c from-L3 origin/solution/L3</code>.</p>
+  </footer>
+
+  <aside class="notes">
+    <p>10:33 to 10:40. Concept 1 minute, practice 5 minutes, conclusion 1 minute.</p>
+    <p>Show, 30 seconds: VS Code can call sub-agents. A custom agent file sets the agent's own tools, model and hooks. The main agent gets back only the result.</p>
+    <p>Conclusion: "What did the IDE do for you in this card?" The answer is: it showed the diff and little more.</p>
+    <p>Poll: "Which took longer, the agent's work or your review?" Most hands go up for the review. That is the level 4 bottleneck.</p>
+    <p>Say the signal: "Move up when the IDE is only a diff viewer. You can work from a terminal."</p>
+    <p>This is the last level in the IDE. Tell the room to open a terminal for level 5.</p>
+  </aside>
+</main>
+<script src="deck.js"></script>
+</body>
+</html>
